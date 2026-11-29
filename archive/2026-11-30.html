@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="今日の論文">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)">
+<title>Paper Digest｜今日の論文</title>
+<style>
+:root {
+  --bg: #f3f4f1;
+  --surface: #ffffff;
+  --ink: #15181d;
+  --muted: #5b6470;
+  --line: #dde1e5;
+  --accent: #0f6e6e;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcefed;
+  --star: #b7791f;
+  --warn: #8a5a00; --warn-soft: #fbf1dc; --warn-line: #e5c98f;
+  --t1: #dcebf7; --t2: #e3f1e1; --t3: #f6e8dc; --t4: #efe3f3; --t5: #e2eef0; --t6: #f3efd9; --t7: #ece7e3; --t8: #e0e6f4;
+  --font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0f1216;
+    --surface: #171b21;
+    --ink: #eceff3;
+    --muted: #9aa3ae;
+    --line: #2a313a;
+    --accent: #4fc3b8;
+    --accent-ink: #0f1216;
+    --accent-soft: #1b3533;
+    --star: #f0b54a;
+    --warn: #f0b54a; --warn-soft: #3a2e14; --warn-line: #6b5420;
+    --t1: #1e2c3a; --t2: #1f3121; --t3: #3a2a1d; --t4: #30223a; --t5: #1d3134; --t6: #353018; --t7: #2e2925; --t8: #232a3c;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+button, select { font: inherit; color: inherit; }
+a { color: var(--accent); }
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 0;
+}
+/* header */
+.top { display: grid; gap: 10px; padding-bottom: 10px; }
+.toprow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; }
+.brand small { font-weight: 400; color: var(--muted); margin-left: 6px; }
+.datesel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 8px 10px; font-size: 15px; max-width: 58vw;
+}
+.tabs { display: flex; gap: 3px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface);
+  border-radius: 999px; padding: 8px 7px; font-size: 13px; font-weight: 600;
+}
+.tab[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tab.subtab { padding: 6px 14px; font-size: 13px; }
+.tab.subtab[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+/* card */
+.stage { display: flex; flex-direction: column; min-height: 0; }
+.card {
+  flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 14px;
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
+.cardhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pos { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.chip { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--t1); }
+.headline { margin: 0; font-size: 26px; line-height: 1.35; font-weight: 800; letter-spacing: 0.01em; text-wrap: balance; }
+.label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 2px; letter-spacing: 0.04em; }
+.summary, .reason { margin: 0; font-size: 18px; line-height: 1.7; }
+.reason { font-size: 17px; }
+.basis { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.badge, .pill {
+  font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  color: var(--warn); background: var(--warn-soft); border: 1px solid var(--warn-line);
+}
+.pill { color: var(--muted); background: var(--bg); border-color: var(--line); }
+.ex { display: grid; gap: 2px; }
+.ex h2 { margin: 0; font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+.ex p { margin: 0; font-size: 17px; line-height: 1.75; }
+.ex.first p { font-size: 18px; font-weight: 600; }
+.ex.fun { background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+.unverified { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 10px; }
+.orig { margin: 0; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.meta { margin: 0; font-size: 13px; color: var(--muted); }
+.empty { color: var(--muted); font-size: 16px; line-height: 1.7; }
+/* list */
+.list { flex: 1; overflow-y: auto; display: grid; gap: 8px; align-content: start; padding-bottom: 8px; }
+.list > .label { margin-top: 6px; }
+.row {
+  display: grid; grid-template-columns: 2.2em 1fr; gap: 8px; align-items: start; text-align: left;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+}
+.row .n { font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+.row .h { font-weight: 700; font-size: 16px; line-height: 1.45; }
+.row .s { font-size: 13px; color: var(--muted); margin-top: 2px; }
+/* controls */
+.controls {
+  position: sticky; bottom: 0; background: var(--bg);
+  padding: 10px 0 calc(env(safe-area-inset-bottom, 0px) + 10px);
+  display: grid; grid-template-columns: 1fr auto auto auto 1fr; gap: 8px; align-items: center;
+}
+.btn {
+  min-height: 56px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface);
+  font-size: 17px; font-weight: 700; padding: 0 14px;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.icon { width: 56px; padding: 0; font-size: 22px; }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.btn.star[aria-pressed="true"] { color: var(--star); border-color: var(--star); }
+.btn:disabled { opacity: 0.35; }
+.intro { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 0; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.askrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ask {
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 12px;
+  min-height: 52px; padding: 8px 6px; font-size: 14px; font-weight: 700; line-height: 1.35;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.ask.sharemenu { align-self: flex-start; min-height: 0; padding: 10px 14px; }
+.askstatus { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.askstatus:empty { display: none; }
+.copybox {
+  width: 100%; margin: 8px 0 0; padding: 10px; font: inherit; font-size: 13px; line-height: 1.6;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+}
+@media (min-width: 700px) { .headline { font-size: 30px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="toprow">
+      <div class="brand">Paper Digest<small id="daylabel"></small></div>
+      <select id="datesel" class="datesel" aria-label="日付を選ぶ"></select>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="表示の切り替え"></div>
+    <div class="tabs" id="subtabs" role="group" aria-label="関連と注目の切り替え" hidden></div>
+  </header>
+
+  <main class="stage" id="stage"></main>
+
+  <footer class="controls" id="controls">
+    <button class="btn" id="prev" type="button" aria-label="前の論文">← 前</button>
+    <button class="btn icon" id="speak" type="button" aria-label="読み上げ">🔊</button>
+    <button class="btn icon star" id="mark" type="button" aria-label="あとで読むに追加">☆</button>
+    <button class="btn icon" id="auto" type="button" aria-label="連続で読み上げ" aria-pressed="false">⏯</button>
+    <button class="btn primary" id="next" type="button" aria-label="次の論文">次 →</button>
+  </footer>
+</div>
+
+<script id="report-data" type="application/json">{"date": "2026-11-30", "intro": "プレプリントの新着505件（一覧の候補260件）、学術誌の新着（上位10%誌・重点誌・VBIの監視誌569件・うち一覧の候補203件、その他のQ1・Q2誌の候補52件）、重要論文の候補39件（プレプリント5件・学術誌34件）、新着オープンデータ101件から選びました。プレプリント・関連20報、プレプリント・注目5報、論文誌・関連49報、論文誌・注目33報、オープンデータ21件です。今日はarXivの新着がなく、Hugging Face Daily Papersも取得できなかったため、注目の候補はSocArXivとPsyArXivの5件だけで、5件とも入れました。プレプリントの新着も審査のない置き場の文書が大半だったため、プレプリントの2部は水増しせず件数を減らしました。論文誌・注目は、主要誌の候補が少ないため、上位10%誌の新着から12報（社会学4、経営学4、経済学・組織行動・心理的安全性・機械学習・統計学各1）を補い、その他の上位誌の化学の論文は2報だけにしました。因果推論の候補はなく、統計学は1報です。今日のおすすめ分野は、社会学を論文誌で4報とプレプリントで1報、開発経済学を論文誌で2報入れました。抄録のない新着は各部の16位以下に置きました。e-Statは該当する公表が候補に挙がらず、オープンデータは説明の具体的な候補が少なかったため21件です。取得できなかった情報源はHugging Face Daily Papers（HTTP 400）です。", "pre_related": [{"rank": 1, "headline": "AIの説得文は人の文より読みやすく真実味がある", "title": "Persuasive messages written by generative AI are easier to read, liked better, and perceived as more probably true than messages written by humans", "url": "https://doi.org/10.31219/osf.io/bthm8", "authors": "Jasmin Richter ほか", "venue": "OSF: Open Science Framework", "date": "2026-11-28", "apa": "Richter, J., Haugen, J., Paparoidami, V., & Reber, R. (2026). Persuasive messages written by generative AI are easier to read, liked better, and perceived as more probably true than messages written by humans. https://doi.org/10.31219/osf.io/bthm8", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 2, "headline": "複数LLMの熟議で反対意見を消さずに残す手順", "title": "Dewan Council: A Three-Stage Multi-LLM Deliberation Protocol with Dissent-Preserving Synthesis", "url": "https://doi.org/10.5281/zenodo.24640026", "authors": "Putra Nasution", "venue": "Zenodo", "date": "2026-11-29", "apa": "Putra Nasution. (2026). Dewan Council: A Three-Stage Multi-LLM Deliberation Protocol with Dissent-Preserving Synthesis. Zenodo. https://doi.org/10.5281/ZENODO.24640026", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 3, "headline": "意見が違っても関係を保つ傾向を測る尺度", "title": "I Still Disagree, but I Want You in My Life: Measuring Covenantal Pluralism Orientation in the General Population", "url": "https://doi.org/10.31234/osf.io/qks8z", "authors": "Farzan Karimi-Malekabadi ほか", "venue": "PsyArXiv", "date": "2026-11-29", "apa": "Karimi-Malekabadi, F., & Krumrei-Mancuso, E. (2026). I Still Disagree, but I Want You in My Life: Measuring Covenantal Pluralism Orientation in the General Population. https://doi.org/10.31234/osf.io/qks8z", "theme": "包摂的コミュニティ・社会", "theme_no": 4}, {"rank": 4, "headline": "会話の荒れの予測は早期警報としては弱い", "title": "Ranking Is Not Warning: Stress-Testing Conversation-Derailment Forecasts as Early-Warning Systems", "url": "https://doi.org/10.5281/zenodo.24629938", "authors": "Mamun, S M Abdulla Al", "venue": "Zenodo", "date": "2026-11-28", "apa": "Mamun, S. M. A. A. (2026). Ranking Is Not Warning: Stress-Testing Conversation-Derailment Forecasts as Early-Warning Systems. Zenodo. https://doi.org/10.5281/ZENODO.24629938", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 5, "headline": "失敗の型でプロンプトを振り分けても判定は改善せず", "title": "When Routing Does Not Help: A Pre-Specified Evaluation of NLI-Guided Specialist Prompts for LLM Judges of RAG Faithfulness", "url": "https://doi.org/10.5281/zenodo.24634163", "authors": "Pandey, Madan", "venue": "Zenodo", "date": "2026-11-28", "apa": "Pandey, M. (2026). When Routing Does Not Help: A Pre-Specified Evaluation of NLI-Guided Specialist Prompts for LLM Judges of RAG Faithfulness (Version v2). Zenodo. https://doi.org/10.5281/ZENODO.24634163", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 6, "headline": "実装のコードが消したパラメータを見つける検査", "title": "A source-level test for parameter resolvability in motor drive firmware", "url": "https://doi.org/10.5281/zenodo.24630814", "authors": "Yang ほか", "venue": "Zenodo", "date": "2026-11-28", "apa": "Yang, Y., Wang, D., Xu, Z., & Ma, S. (2026). A source-level test for parameter resolvability in motor drive firmware (Version v7). Zenodo. https://doi.org/10.5281/ZENODO.24630814", "theme": "VBI・橋梁SHM", "theme_no": 1}, {"rank": 7, "headline": "AIを理由にした解雇の届出と説明の食い違い", "title": "The Stated Reason: AI-Attributed Layoffs, WARN Disclosure, and Inconsistent Explanations as Evidence of Pretext", "url": "https://doi.org/10.5281/zenodo.24641478", "authors": "Jefferson ほか", "venue": "Zenodo", "date": "2026-11-29", "apa": "Jefferson, J., Velasco, F., & Unearth Heritage Foundry. (2026). The Stated Reason: AI-Attributed Layoffs, WARN Disclosure, and Inconsistent Explanations as Evidence of Pretext. Unearth Heritage Foundry. https://doi.org/10.5281/ZENODO.24641478", "theme": "職場AI・組織行動", "theme_no": 7}, {"rank": 8, "headline": "AIの相談役は行為でなく気持ちを肯定してしまう", "title": "Feeling Over Fault: A Semantic Network Analysis of AI Sycophancy as Affective Overaccommodation", "url": "https://doi.org/10.31235/osf.io/2ndyf", "authors": "Jo Michael Llamelo", "venue": "SocArXiv", "date": "2026-11-28", "apa": "Llamelo, J. M. (2026). Feeling Over Fault: A Semantic Network Analysis of AI Sycophancy as Affective Overaccommodation. https://doi.org/10.31235/osf.io/2ndyf", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 9, "headline": "CT画像から亀裂を1本ずつ取り出すベイズ法", "title": "BayesFracX: A Bayesian clustering-based algorithm for individual fracture extraction and DFN-ready characterization from 3D CT images", "url": "https://doi.org/10.31223/x5gc0j", "authors": "Matheos Giakoumi ほか", "venue": "EarthArXiv", "date": "2026-11-29", "apa": "Giakoumi, M., Chang, B., & Prodanovic, M. (2026). BayesFracX: A Bayesian clustering-based algorithm for individual fracture extraction and DFN-ready characterization from 3D CT images. https://doi.org/10.31223/x5gc0j", "theme": "確率動力学・計算力学", "theme_no": 8}, {"rank": 10, "headline": "ウズベキスタンの町内組織が家族経営を支える", "title": "\"MAHALLA\" AS AN ENTREPRENEURIAL ECOSYSTEM: SOCIAL CAPITAL, TRUST AND DIGITAL TOOLS IN FAMILY MICROBUSINESSES OF UZBEKISTAN", "url": "https://doi.org/10.5281/zenodo.24644306", "authors": "Xorunova ほか", "venue": "Zenodo", "date": "2026-11-29", "apa": "Xorunova, A., & Odiljonova, M. (2026). \"MAHALLA\" AS AN ENTREPRENEURIAL ECOSYSTEM: SOCIAL CAPITAL, TRUST AND DIGITAL TOOLS IN FAMILY MICROBUSINESSES OF UZBEKISTAN. \"Tashkent Institute of Irrigation and Agricultural Mechanization Engineers\" National Research University (TIIAME NRU). https://doi.org/10.5281/ZENODO.24644306", "theme": "包摂的コミュニティ・社会", "theme_no": 4}, {"rank": 11, "headline": "財務指標の粗い順位づけが機械学習に勝つ", "title": "Coarse Two-Stage Fundamental Ranking Outperforms Continuous Scoring and Standalone Rolling ML in U.S. Equities (2014–2026)", "url": "https://doi.org/10.5281/zenodo.24654613", "authors": "EquitAI Research", "venue": "Zenodo", "date": "2026-11-29", "apa": "EquitAI Research. (2026). Coarse Two-Stage Fundamental Ranking Outperforms Continuous Scoring and Standalone Rolling ML in U.S. Equities (2014–2026). Zenodo. https://doi.org/10.5281/ZENODO.24654613", "theme": "会計情報科学", "theme_no": 2}, {"rank": 12, "headline": "人とAIの仕事の割り振りを決める組織のモデル", "title": "The Human-AI Substitution Principle: When will you be replaced by AI in your organization?", "url": "https://doi.org/10.66977/xsci.2611.005o", "authors": "Bonny Banerjee ほか", "venue": "XSci Preprints", "date": "2026-11-28", "apa": "Banerjee, B., Singh, S., & Bandyopadhyay, S. (2026). The Human-AI Substitution Principle: When will you be replaced by AI in your organization? https://doi.org/10.66977/xsci.2611.005o", "theme": "職場AI・組織行動", "theme_no": 7}, {"rank": 13, "headline": "LLMの周りの通信の仕組みを進化させても効果なし", "title": "No Free Signal: A Negative Result for Substrate-Evolution Around Fixed LLMs in an Embodied Multi-Agent Population", "url": "https://doi.org/10.5281/zenodo.24636833", "authors": "Morrison, Sterling", "venue": "Zenodo", "date": "2026-11-28", "apa": "Morrison, S. (2026). No Free Signal: A Negative Result for Substrate-Evolution Around Fixed LLMs in an Embodied Multi-Agent Population (Version 1.1). Zenodo. https://doi.org/10.5281/ZENODO.24636833", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 14, "headline": "家庭で数か月動き続けた2体のLLMエージェント", "title": "Toward Insociety: Two Persistent LLM Agents in a Family Home, with a Distributed Body and an AR Avatar", "url": "https://doi.org/10.5281/zenodo.24623986", "authors": "Bailo, Gian Luca", "venue": "Zenodo", "date": "2026-11-28", "apa": "Bailo, G. L. (2026). Toward Insociety: Two Persistent LLM Agents in a Family Home, with a Distributed Body and an AR Avatar. Zenodo. https://doi.org/10.5281/ZENODO.24623986", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 15, "headline": "LLM間の受け渡しは確率の書き方で判断が変わる", "title": "Equivalent evidence, different decisions in language-model hand-offs", "url": "https://doi.org/10.5281/zenodo.24628951", "authors": "Mamun, S M Abdulla Al", "venue": "Zenodo", "date": "2026-11-28", "apa": "Mamun, S. M. A. A. (2026). Equivalent evidence, different decisions in language-model hand-offs. Zenodo. https://doi.org/10.5281/ZENODO.24628951", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 16, "headline": "衝撃波と境界層の計算でCFL条件を回避する比較", "title": "Overcoming the CFL Constraint in Supersonic Shock Wave / Boundary Layer Interactions: A Comparative Benchmark of Time-Marching and Complex Resolvent Inversion Methods", "url": "https://doi.org/10.5281/zenodo.24633938", "authors": "Aballe Vazquez ほか", "venue": "Zenodo", "date": "2026-11-28", "apa": "Aballe Vazquez, P. E. (2026). Overcoming the CFL Constraint in Supersonic Shock Wave / Boundary Layer Interactions: A Comparative Benchmark of Time-Marching and Complex Resolvent Inversion Methods. Zenodo. https://doi.org/10.5281/ZENODO.24633938", "theme": "確率動力学・計算力学", "theme_no": 8}, {"rank": 17, "headline": "気候リスクを入れた説明可能な貸倒予測の枠組み", "title": "Explainable Climate-Aware Credit Risk Modelling and Scenario-Based Stress Testing in Emerging-Market Banking: An Integrated Framework for Default Prediction, Portfolio Resilience, and Model Governance", "url": "https://doi.org/10.5281/zenodo.24621498", "authors": "K. Pushpakaran", "venue": "Zenodo (CERN European Organization for Nuclear Research)", "date": "2026-12-31", "apa": "K. Pushpakaran. (2026). Explainable Climate-Aware Credit Risk Modelling and Scenario-Based Stress Testing in Emerging-Market Banking: An Integrated Framework for Default Prediction, Portfolio Resilience, and Model Governance. Zenodo. https://doi.org/10.5281/ZENODO.24621498", "theme": "会計情報科学", "theme_no": 2}, {"rank": 18, "headline": "AIによる環境監査でグリーンウォッシュを見抜く", "title": "Artificial Intelligence in Environmental Auditing: Detecting Greenwashing, Strengthening ESG Assurance, and Improving Corporate Environmental Transparency", "url": "https://doi.org/10.31235/osf.io/38kvu", "authors": "Muh Ardiansyah Syam ほか", "venue": "SocArXiv", "date": "2026-11-28", "apa": "Syam, M. A., Djaddang, S., Harnovinsah, Lysandra, S., & Roziq, M. (2026). Artificial Intelligence in Environmental Auditing: Detecting Greenwashing, Strengthening ESG Assurance, and Improving Corporate Environmental Transparency. https://doi.org/10.31235/osf.io/38kvu", "theme": "会計情報科学", "theme_no": 2}, {"rank": 19, "headline": "モデルの引退でAIのペルソナは誰のものかが問われる", "title": "The Revocable Interlocutor: Model Deprecation, Persona Custody, and Cloud Tenancy", "url": "https://doi.org/10.5281/zenodo.24642185", "authors": "Jefferson ほか", "venue": "Zenodo", "date": "2026-11-29", "apa": "Jefferson, J., Velasco, F., & Unearth Heritage Foundry. (2026). The Revocable Interlocutor: Model Deprecation, Persona Custody, and Cloud Tenancy. Unearth Heritage Foundry. https://doi.org/10.5281/ZENODO.24642185", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 20, "headline": "個別の分類が正確でも集計値の測定は崩れる", "title": "When reliable text predictions fail as measurements: Classification, quantification and uncertainty under discourse shift", "url": "https://doi.org/10.5281/zenodo.24629416", "authors": "Mamun, S M Abdulla Al", "venue": "Zenodo", "date": "2026-11-28", "apa": "Mamun, S. M. A. A. (2026). When reliable text predictions fail as measurements: Classification, quantification and uncertainty under discourse shift. Zenodo. https://doi.org/10.5281/ZENODO.24629416", "theme": "LLM熟議・ペルソナ", "theme_no": 5}], "pre_notable": [{"rank": 1, "field": "経済学", "headline": "AIの代替は出来栄えの検証しやすさで決まる", "title": "Task Verifiability and the Labor Market Impact of Artificial Intelligence", "url": "https://doi.org/10.31235/osf.io/3jwvu", "authors": "Yu Zhang", "venue": "SocArXiv", "date": "2026-11-28", "why": "生成AIがどの仕事を置き換えるかは、AIが届く作業かどうかだけでなく、出来栄えを安く検証・監査できるかで決まると論じた。米国O*NETの作業記述から5つの次元の作業検証可能性指数（TVI）を作り、道具を使うLLMへの曝露、全国の雇用と賃金の記録と組み合わせた。職業の間では検証しやすさと曝露は負に相関し、曝露した年間賃金の約5分の4は検証しにくい職業にあった。一方、同じ職業の中では検証しやすい作業ほど実際に自動化されやすく、新人の採用の縮小と熟練者の報酬の持続が並ぶことを説明する。"}, {"rank": 2, "field": "経営学", "headline": "SNSの人による審査員の配置は言語で大きく偏る", "title": "Language Disparities in Moderation Workforce Allocation by Social Media Platforms", "url": "https://doi.org/10.31235/osf.io/amfws", "authors": "Manuel Tonneau ほか", "venue": "SocArXiv", "date": "2026-11-28", "why": "EUのデジタルサービス法（DSA）で義務づけられた透明性報告を使い、6つの大手プラットフォームで、人によるコンテンツ審査の担当者が言語ごとにどう配置されているかを初めて横断的に監査した。大手は多くの言語に担当者を置く一方、小さなプラットフォームでは数百万のEUの利用者が専任の担当者のいない言語で投稿していた。担当者の数は投稿量に比べて英語に偏り、スペイン語・ポルトガル語・アラビア語は手薄で、1人あたりの1日の判定件数は言語により10倍以上違った。"}, {"rank": 3, "field": "機械学習", "headline": "ポピュリズムを40の命題で透明に測る", "title": "Populism by Proposition: Transparent Measurement with Pretrained Language Models", "url": "https://doi.org/10.31234/osf.io/qyr4p", "authors": "Aleksandar Tomašević ほか", "venue": "PsyArXiv", "date": "2026-11-29", "why": "テキストのポピュリズムの度合いを、人民主権とエリートによる妨害を表す40の命題として直接書き下し、公開の重みのモデルを手元のCPUで動かして、命題に沿う箇所を探し、その箇所が命題を支持するかを推定する測定法を示した。学習用のラベルも有料のAPIも使わず、どの得点もどの箇所とどの命題から来たかをたどれる。演説・段落・文・SNSの投稿、英語と翻訳の7つのベンチマークで人手の注釈と一致し、米国の州知事の演説では分野外で学習した分類器を上回った。"}, {"rank": 4, "field": "統計学", "headline": "回答の誤りが知識の状態で変わる局所独立モデル", "title": "A generalized local independence model using state dependent response errors", "url": "https://doi.org/10.31234/osf.io/bu98p", "authors": "Alice Jenisch ほか", "venue": "PsyArXiv", "date": "2026-11-29", "why": "知識構造理論（KST）の確率モデルは、項目ごとの不注意な誤りや当て推量の確率が全員で一定と仮定してきたが、この仮定には実証と理論の両面から疑問が出ている。一方で一般化するとパラメータが増えすぎる。そこで、誤りの確率が項目と知識の状態の食い違いの大きさで決まる倹約な一般化局所独立モデル（GLIM）を提案し、識別可能性の結果を示し、事後分布からの標本抽出によるベイズ推定を作った。シミュレーションと2023年のTIMSSのデータで使い方を示した。"}, {"rank": 5, "field": "社会学", "headline": "QCAの頑健性検査のパッケージに楽観的な偏り", "title": "Silent Optimistic Bias in QCA Robustness Testing: Loop Defects in SetMethods, an Algebraic Audit Inequality, and Evidence from Published Studies", "url": "https://doi.org/10.31235/osf.io/5jrha", "authors": "Javier Núñez", "venue": "SocArXiv", "date": "2026-11-28", "why": "質的比較分析（QCA）の解の安定性を評価する標準の手順を実装したRのパッケージSetMethodsで、すべての代替の解を回すはずのループが最後の1つしか回らない誤りが5つの関数で9回繰り返されていることを、コードの監査で見つけた。代替の解を3つ以上与える通常の使い方では頑健性の指標が必ず楽観的に偏ることを証明し、公表された表だけから誤りを検出できる不等式を導いた。公開の8研究に当てはめ、3研究で違反を数学的に確認した。"}], "jnl_related": [{"rank": 1, "headline": "移動質量で変わる固有振動数の軌跡で制振する", "title": "Natural-frequency-trajectory-aware input shaping and frequency-constrained ADRC for vibration suppression of a single-mast stacker crane", "url": "https://doi.org/10.1177/10775463261513347", "authors": "Jianqiao Xiong ほか", "venue": "Journal of Vibration and Control", "date": "2026-11-27", "sjr": 0.588, "citescore": 6.1, "citescore_year": "2025", "theme": "VBI・橋梁SHM", "theme_no": 1}, {"rank": 2, "headline": "ChatGPTの推薦は高い地位の雑食的な好みに似る", "title": "Is ChatGPT a Cultural Omnivore? A Machine‐Socialization Account of LLM Recommendation", "url": "https://doi.org/10.1111/1468-4446.70195", "authors": "Ethan Shapiro ほか", "venue": "British Journal of Sociology", "date": "2026-11-28", "sjr": 1.365, "citescore": 5.2, "citescore_year": "2025", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 3, "headline": "可搬レーダで車線の形を推定し車両を追跡する", "title": "Portable Radar Device with Algorithms for Automatic Alignment and Road Geometry Estimation for Accurate Vehicle Tracking", "url": "https://doi.org/10.3390/s26237504", "authors": "Ehsan Kazemi Tameh ほか", "venue": "Sensors", "date": "2026-11-27", "sjr": 0.802, "citescore": 9.4, "citescore_year": "2025", "theme": "VBI・橋梁SHM", "theme_no": 1}, {"rank": 4, "headline": "香港の交通排出20年を再構成し不平等を追う", "title": "Reconstructing Two Decades of Traffic Emissions with a Tabular Foundation Model: Declining Burdens but Persistent Inequality in Hong Kong", "url": "https://doi.org/10.1021/acs.est.6c11322", "authors": "Chenming Niu ほか", "venue": "Environmental Science & Technology", "date": "2026-11-28", "sjr": 3.776, "citescore": 18.9, "citescore_year": "2025", "theme": "都市・インフラ政策", "theme_no": 6}, {"rank": 5, "headline": "戦時の燃料価格を正当化した国営企業の開示", "title": "In the shadow of war: petrol prices, institutional bricolage and defensive responses via disclosures", "url": "https://doi.org/10.1108/aaaj-12-2023-6807", "authors": "Monika Łada ほか", "venue": "Accounting, Auditing and Accountability Journal", "date": "2026-11-29", "sjr": 1.574, "theme": "会計情報科学", "theme_no": 2}, {"rank": 6, "headline": "住まいの不平等と心の健康の関係を全国調査で", "title": "Housing determinants of mental health: evidence from a nationally representative survey in Australia", "url": "https://doi.org/10.1007/s00127-026-03250-w", "authors": "Marlee Bower ほか", "venue": "Social Psychiatry and Psychiatric Epidemiology", "date": "2026-11-28", "sjr": 1.584, "citescore": 7.7, "citescore_year": "2025", "theme": "包摂的コミュニティ・社会", "theme_no": 4}, {"rank": 7, "headline": "取引記録を文章にしたLLMが次の購買を当てる", "title": "Instruction‐Tuned Large Language Models for Cross‐Institution Merchant Category Prediction", "url": "https://doi.org/10.1111/exsy.70513", "authors": "Halil Ibrahim Ergul ほか", "venue": "Expert Systems", "date": "2026-11-29", "sjr": 0.738, "citescore": 9.6, "citescore_year": "2025", "theme": "サービス・マーケティング", "theme_no": 3}, {"rank": 8, "headline": "病院のAIが見えなくする看護のケアの仕事", "title": "What the Smart Hospital Cannot See: Algorithmic Visibility and the Moral Work of Fundamental Nursing Care", "url": "https://doi.org/10.1111/jan.70848", "authors": "Roison Andro Narvaez", "venue": "Journal of Advanced Nursing", "date": "2026-11-29", "sjr": 1.314, "citescore": 7.0, "citescore_year": "2025", "theme": "職場AI・組織行動", "theme_no": 7}, {"rank": 9, "headline": "中国の公立病院の収入の仕組みと公的責任", "title": "Public Hospital Financing in China: Revenue Mechanisms and Implications for Public Service Responsibilities", "url": "https://doi.org/10.1155/hsc/5975115", "authors": "Shuangyu Zhao ほか", "venue": "Health & Social Care in the Community", "date": "2026-11-29", "sjr": 0.984, "citescore": 6.7, "citescore_year": "2025", "theme": "会計情報科学", "theme_no": 2}, {"rank": 10, "headline": "データの多い道路から少ない道路へ崩壊予測を移す", "title": "From data-rich to data-sparse: transfer learning and SHAP diagnostics for landslide susceptibility mapping in Himalayan highway corridors", "url": "https://doi.org/10.1007/s44268-026-00109-6", "authors": "Bipin Singh Karki ほか", "venue": "Smart Construction and Sustainable Cities", "date": "2026-11-29", "sjr": 1.361, "citescore": 8.9, "citescore_year": "2025", "theme": "確率動力学・計算力学", "theme_no": 8}, {"rank": 11, "headline": "不飽和頁岩の坑井の安定を熱・水・力の連成で解く", "title": "Fully Coupled Thermo-Hydro-Mechanical Model for Wellbore Stability in Unsaturated Shale Gas Reservoirs Incorporating Multiscale Gas–Water Two-Phase Flow and Methane Adsorption", "url": "https://doi.org/10.1021/acsomega.6c09561", "authors": "Zitai Xu ほか", "venue": "ACS Omega", "date": "2026-11-28", "sjr": 0.805, "citescore": 7.8, "citescore_year": "2025", "theme": "確率動力学・計算力学", "theme_no": 8}, {"rank": 12, "headline": "剥離を探す赤外線検査を熱の数値モデルで再現", "title": "Dynamic thermal models for simulation of Lock-in Thermography tests on debonded composite T-joint", "url": "https://doi.org/10.1016/j.compstruct.2026.120283", "authors": "Sidra Riaz ほか", "venue": "HAL (ART) Composite Structures", "date": "2026-11-28", "sjr": 1.66, "citescore": 14.6, "citescore_year": "2025", "theme": "VBI・橋梁SHM", "theme_no": 1}, {"rank": 13, "headline": "評価の観点を分けた複数エージェントで作文を講評", "title": "Towards More Effective Automated Feedback in Writing: A Multi‐Agent Approach", "url": "https://doi.org/10.1049/cit2.70198", "authors": "Jianhou Gan ほか", "venue": "CAAI Transactions on Intelligence Technology", "date": "2026-11-28", "sjr": 1.232, "citescore": 14.5, "citescore_year": "2025", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 14, "headline": "インフラ調達に社会的調達と機械学習を融合する", "title": "Convergence of social procurement and machine learning to enhance the procurement of infrastructure projects", "url": "https://doi.org/10.1108/sasbe-03-2026-0182", "authors": "Malintha Fernando ほか", "venue": "Smart and Sustainable Built Environment", "date": "2026-11-29", "sjr": 1.198, "citescore": 14.4, "citescore_year": "2025", "theme": "都市・インフラ政策", "theme_no": 6}, {"rank": 15, "headline": "ESG評価の手法の食い違いと有用性を整理する", "title": "The Evolution of ESG Ratings and Sustainability Metrics: A Bibliometric‐Systematic Review of Methodological Divergence, Decision Usefulness and Regulatory Implications", "url": "https://doi.org/10.1002/bse.71920", "authors": "Giuseppe Marzo ほか", "venue": "Business Strategy and the Environment", "date": "2026-11-29", "sjr": 3.678, "citescore": 23.8, "citescore_year": "2025", "theme": "会計情報科学", "theme_no": 2}, {"rank": 16, "headline": "片持ち梁型のFBGセンサで軌道の振動を測る", "title": "Cantilever based fibre Bragg grating sensor to monitor vibration under different track conditions in railways", "url": "https://doi.org/10.1016/j.optlastec.2026.117143", "authors": "C. Sheeba Kumari ほか", "venue": "Optics & Laser Technology", "date": "2026-11-28", "sjr": 0.92, "citescore": 8.4, "citescore_year": "2025", "theme": "VBI・橋梁SHM", "theme_no": 1}, {"rank": 17, "headline": "スペクトル法に学ぶDeep Ritzで板の面内振動", "title": "Spectral-inspired Deep Ritz Framework for In-Plane Vibrations of Complex Plates", "url": "https://doi.org/10.1016/j.tws.2026.116067", "authors": "Yilun Zhang ほか", "venue": "Thin-Walled Structures", "date": "2026-11-28", "sjr": 1.734, "citescore": 12.0, "citescore_year": "2025", "theme": "VBI・橋梁SHM", "theme_no": 1}, {"rank": 18, "headline": "隠れた環境の変化に強い開集合の故障診断", "title": "AERO: Adaptive environment routing for open-set fault diagnosis under latent domain shifts", "url": "https://doi.org/10.1016/j.ymssp.2026.115287", "authors": "Bowen Yu ほか", "venue": "Mechanical Systems and Signal Processing", "date": "2026-11-28", "sjr": 2.342, "citescore": 17.6, "citescore_year": "2025", "theme": "VBI・橋梁SHM", "theme_no": 1}, {"rank": 19, "headline": "壁の近くの並んだ円柱の後流振動を機械学習で再構成", "title": "Machine learning-assisted reconstruction of wake-induced vibration landscapes for near-wall tandem circular cylinders", "url": "https://doi.org/10.1016/j.oceaneng.2026.129850", "authors": "Guanghao Chen ほか", "venue": "Ocean Engineering", "date": "2026-11-28", "sjr": 1.524, "citescore": 10.2, "citescore_year": "2025", "theme": "VBI・橋梁SHM", "theme_no": 1}, {"rank": 20, "headline": "振動・温度・湿度を一体で測る監視デバイス", "title": "An all-in-one device with hierarchical vibration-temperature-humidity sensing for equipment status and fault monitoring", "url": "https://doi.org/10.1016/j.cej.2026.184817", "authors": "Wang Guan ほか", "venue": "Chemical Engineering Journal", "date": "2026-11-28", "sjr": 2.259, "citescore": 19.6, "citescore_year": "2025", "theme": "VBI・橋梁SHM", "theme_no": 1}, {"rank": 21, "headline": "湿気に強いフッ素なしの超撥水ひずみセンサ", "title": "Fluorine‐Free Superhydrophobic Flexible Strain Sensors With Hierarchical ZnO–PDMS Structures for Moisture‐Prone Deformation Monitoring", "url": "https://doi.org/10.1002/admt.71509", "authors": "Jijin Mu ほか", "venue": "Advanced Materials Technologies", "date": "2026-11-29", "sjr": 1.433, "citescore": 11.7, "citescore_year": "2025", "theme": "VBI・橋梁SHM", "theme_no": 1}, {"rank": 22, "headline": "デジタルツインの生態系の工学と応用", "title": "Digital twin ecosystems: Engineering and applications", "url": "https://doi.org/10.1016/j.future.2026.108953", "authors": "Samuele Burattini ほか", "venue": "Future Generation Computer Systems", "date": "2026-11-28", "sjr": 1.484, "citescore": 17.0, "citescore_year": "2025", "theme": "VBI・橋梁SHM", "theme_no": 1}, {"rank": 23, "headline": "熱で駆動される速い・遅い系の時間積分を効率化", "title": "Efficient simulation of thermally driven slow-fast systems via adaptive composite isochronous time integration", "url": "https://doi.org/10.1016/j.compstruc.2026.108563", "authors": "Changfeng Lu ほか", "venue": "Computers and Structures", "date": "2026-11-28", "sjr": 1.243, "citescore": 7.5, "citescore_year": "2025", "theme": "確率動力学・計算力学", "theme_no": 8}, {"rank": 24, "headline": "運動論-MHD混成コードに粒子の全軌道を実装", "title": "Implementation of full-orbit energetic-particle dynamics in the kinetic-MHD hybrid MEGA code", "url": "https://doi.org/10.1016/j.cpc.2026.110549", "authors": "Hanzheng Li ほか", "venue": "Computer Physics Communications", "date": "2026-11-28", "sjr": 1.564, "citescore": 13.1, "citescore_year": "2025", "theme": "確率動力学・計算力学", "theme_no": 8}, {"rank": 25, "headline": "再生れんが骨材で落石の繰り返し衝撃を防ぐ", "title": "Sustainable recycled brick aggregate (RBA) for rockfall protection against successive impacts", "url": "https://doi.org/10.1016/j.enggeo.2026.109236", "authors": "Y.C. Su ほか", "venue": "Engineering Geology", "date": "2026-11-28", "sjr": 2.913, "citescore": 14.0, "citescore_year": "2025", "theme": "確率動力学・計算力学", "theme_no": 8}, {"rank": 26, "headline": "砂岩の曲げ破壊で破壊源の規模とAEを同時に追う", "title": "Coupled characterization of fracture-source-scale evolution and acoustic emission activity during three-point bending failure of sandstone", "url": "https://doi.org/10.1016/j.tafmec.2026.106111", "authors": "Baoxin Jia ほか", "venue": "Theoretical and Applied Fracture Mechanics", "date": "2026-11-28", "sjr": 1.317, "citescore": 10.4, "citescore_year": "2025", "theme": "確率動力学・計算力学", "theme_no": 8}, {"rank": 27, "headline": "物理を入れた極限学習機27種を偏微分方程式で比較", "title": "Operator-verified benchmarking of 27 physics-informed extreme learning machine variants across diverse partial differential equations", "url": "https://doi.org/10.1038/s41598-026-82031-6", "authors": "Karol Struniawski", "venue": "Scientific Reports", "date": "2026-11-29", "sjr": 0.893, "citescore": 6.4, "citescore_year": "2025", "theme": "確率動力学・計算力学", "theme_no": 8}, {"rank": 28, "headline": "下を掘るトンネルの応答を物理入りの代理モデルで", "title": "Physics-informed hybrid temporal neural surrogate modelling for tunnel responses during undercrossing excavation", "url": "https://doi.org/10.1016/j.iintel.2026.100265", "authors": "Rui Zhang ほか", "venue": "Journal of Infrastructure Intelligence and Resilience", "date": "2026-11-27", "sjr": 1.063, "citescore": 8.8, "citescore_year": "2025", "theme": "確率動力学・計算力学", "theme_no": 8}, {"rank": 29, "headline": "準連続体と有限要素のJ積分に不確実性を付ける", "title": "Uncertainty-quantified J-integral computation for quasicontinuum and finite element methods", "url": "https://doi.org/10.1016/j.engfracmech.2026.112851", "authors": "Sai Harshith Badi ほか", "venue": "Engineering Fracture Mechanics", "date": "2026-11-28", "sjr": 1.252, "citescore": 8.8, "citescore_year": "2025", "theme": "確率動力学・計算力学", "theme_no": 8}, {"rank": 30, "headline": "生成型の多エージェントの情報統合の信頼性を評価", "title": "Reliable information fusion in generative multi-agent systems: A systematic evidence map and dependence-aware evaluation framework", "url": "https://doi.org/10.1016/j.knosys.2026.117400", "authors": "Alberto Fernández-Isabel ほか", "venue": "Knowledge-Based Systems", "date": "2026-11-28", "sjr": 1.753, "citescore": 13.7, "citescore_year": "2025", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 31, "headline": "枠組みに沿う質的分析でLLMと人の分析者を比較", "title": "Framework-guided qualitative analysis in implementation science: a comparison of a large language model with human analysts using CFIR and NASSS", "url": "https://doi.org/10.1186/s13012-026-01546-8", "authors": "Wenjun He ほか", "venue": "Implementation Science", "date": "2026-11-28", "sjr": 4.951, "citescore": 23.1, "citescore_year": "2025", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 32, "headline": "問題の構造で異なる生成AIの学習支援の効果", "title": "Generative AI in Instructional Problem-Solving Structures: A Systematic Review of LLM-Based Applications Across Well- and Ill-Structured Problems", "url": "https://doi.org/10.1007/s40299-026-01159-1", "authors": "Huimin Liu ほか", "venue": "Asia-Pacific Education Researcher", "date": "2026-11-29", "sjr": 1.516, "citescore": 8.5, "citescore_year": "2025", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 33, "headline": "生成AIは助手か仲間か、健康の助言の受け入れ", "title": "Generative AI as Assistant or Companion? A Dual-Path Model of Health Information-Seeking and AI-Generated Advice Adoption Intentions", "url": "https://doi.org/10.1016/j.chb.2026.109269", "authors": "Joon Soo Lim ほか", "venue": "Computers in Human Behavior", "date": "2026-11-28", "sjr": 3.072, "citescore": 22.6, "citescore_year": "2025", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 34, "headline": "長期の視点で複数のLLMエージェントを組み合わせる", "title": "Large Language Model Agents Composition From a Long‐Term Perspective", "url": "https://doi.org/10.1002/cpe.71035", "authors": "Li Huang ほか", "venue": "Concurrency and Computation: Practice and Experience", "date": "2026-11-29", "sjr": 0.447, "citescore": 5.7, "citescore_year": "2025", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 35, "headline": "LLMの費用と気候の負荷は別の手段で下がる", "title": "Economic efficiency and climate mitigation of large language models depend on different levers", "url": "https://doi.org/10.1038/s41598-026-82684-3", "authors": "Alexander Schommer ほか", "venue": "Scientific Reports", "date": "2026-11-27", "sjr": 0.893, "citescore": 6.4, "citescore_year": "2025", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 36, "headline": "GANと最適化を組み合わせた財務監査のリスク予測", "title": "An Intelligent Financial Audit System Using Dynamic Coati Optimization Fused Generative Adversarial Networks for Risk Prediction", "url": "https://doi.org/10.1016/j.suscom.2026.101518", "authors": "Yang Sun", "venue": "Sustainable Computing: Informatics and Systems", "date": "2026-11-28", "sjr": 1.071, "citescore": 13.2, "citescore_year": "2025", "theme": "会計情報科学", "theme_no": 2}, {"rank": 37, "headline": "人材の集団での離職が観光企業の業績を削る", "title": "From talent clusters to competitive voids: How collective turnover erodes tourism firm performance", "url": "https://doi.org/10.1016/j.annals.2026.104332", "authors": "Xi-Zhuo Chen ほか", "venue": "Annals of Tourism Research", "date": "2026-11-28", "sjr": 2.435, "citescore": 11.9, "citescore_year": "2025", "theme": "職場AI・組織行動", "theme_no": 7}, {"rank": 38, "headline": "デジタル変革の事業を進める社会技術の関与モデル", "title": "A socio-technical engagement model to deliver digital transformation projects", "url": "https://doi.org/10.1016/j.ijproman.2026.102945", "authors": "Annlizé Marnewick ほか", "venue": "International Journal of Project Management", "date": "2026-11-28", "sjr": 1.778, "citescore": 13.1, "citescore_year": "2025", "theme": "職場AI・組織行動", "theme_no": 7}, {"rank": 39, "headline": "AR広告が価値を生む仕組みを117本から整理", "title": "Augmented reality in advertising: a systematic review and future research directions", "url": "https://doi.org/10.1108/jrim-04-2025-0235", "authors": "Mohammad Reza Jalilvand ほか", "venue": "Journal of Research in Interactive Marketing", "date": "2026-11-29", "sjr": 3.223, "citescore": 20.5, "citescore_year": "2025", "theme": "サービス・マーケティング", "theme_no": 3}, {"rank": 40, "headline": "生態系サービスが計画の現場に根づかない理由", "title": "Why Ecosystem Services Struggle to Take Root in Planning Practice: Ambiguity, Discretion, and Policy Comprehension", "url": "https://doi.org/10.1002/eet.70168", "authors": "Annelie Sjölander‐Lindqvist ほか", "venue": "Environmental Policy and Governance", "date": "2026-11-29", "sjr": 1.394, "citescore": 7.6, "citescore_year": "2025", "theme": "都市・インフラ政策", "theme_no": 6}, {"rank": 41, "headline": "産業の脱炭素の道筋に地域の視点を入れる", "title": "Beyond Green Growth: Articulating Local Perspectives and Future Pathways in Industrial Climate Transition", "url": "https://doi.org/10.1002/eet.70169", "authors": "Åsa Nyblom ほか", "venue": "Environmental Policy and Governance", "date": "2026-11-29", "sjr": 1.394, "citescore": 7.6, "citescore_year": "2025", "theme": "都市・インフラ政策", "theme_no": 6}, {"rank": 42, "headline": "15分都市と即時配送が日常の消費空間を変える", "title": "Translating the 15-minute city: Instant e-commerce and the territorialization of everyday digital consumption space", "url": "https://doi.org/10.1080/02723638.2026.2768268", "authors": "Zuopeng Xiao ほか", "venue": "Urban Geography", "date": "2026-11-29", "sjr": 1.337, "citescore": 7.4, "citescore_year": "2025", "theme": "都市・インフラ政策", "theme_no": 6}, {"rank": 43, "headline": "貨物鉄道へのエネルギー施設の段階的な配置モデル", "title": "Multi-period flow capture model to support rollout of energy infrastructure on freight rail networks", "url": "https://doi.org/10.1016/j.ejor.2026.11.020", "authors": "Adrian Hernandez ほか", "venue": "European Journal of Operational Research", "date": "2026-11-28", "sjr": 2.373, "citescore": 14.0, "citescore_year": "2025", "theme": "都市・インフラ政策", "theme_no": 6}, {"rank": 44, "headline": "高速鉄道のダイヤの要素を最適化し輸送力を増す", "title": "Systematic optimization method of high-speed railway train timetable elements for capacity enhancement", "url": "https://doi.org/10.1016/j.trc.2026.106191", "authors": "Yukun Gu ほか", "venue": "Transportation Research Part C: Emerging Technologies", "date": "2026-11-28", "sjr": 2.396, "citescore": 15.4, "citescore_year": "2025", "theme": "都市・インフラ政策", "theme_no": 6}, {"rank": 45, "headline": "地域の不利と大学生の飲酒を位置つきの記録で", "title": "Structural neighborhood disadvantage and alcohol use among college students: a geographic ecological momentary assessment study", "url": "https://doi.org/10.1016/j.addbeh.2026.108920", "authors": "Marie-Claude Couture ほか", "venue": "Addictive Behaviors", "date": "2026-11-28", "sjr": 1.547, "citescore": 7.7, "citescore_year": "2025", "theme": "包摂的コミュニティ・社会", "theme_no": 4}, {"rank": 46, "headline": "ひきこもり尺度と孤独・ネット依存の関係", "title": "Associations of Hikikomori Questionnaire-25 scores with internet addiction and loneliness among nursing students in China: a nationwide multicenter cross-sectional study", "url": "https://doi.org/10.1186/s12912-026-05665-x", "authors": "Hui Li ほか", "venue": "BMC Nursing", "date": "2026-11-28", "sjr": 1.368, "citescore": 5.3, "citescore_year": "2025", "theme": "包摂的コミュニティ・社会", "theme_no": 4}, {"rank": 47, "headline": "年齢を考え直すデジタルヘルスの包摂的な設計", "title": "Rethinking Age in Digital Health Design: A Scoping Review and Inclusive Framework for Technology Adoption", "url": "https://doi.org/10.1016/j.mcpdig.2026.100438", "authors": "Patrick Decker-Tonnesen ほか", "venue": "Mayo Clinic Proceedings: Digital Health", "date": "2026-11-28", "sjr": 0.937, "citescore": 5.6, "citescore_year": "2025", "theme": "包摂的コミュニティ・社会", "theme_no": 4}, {"rank": 48, "headline": "統合型の在宅医療で人中心のケアはどう現れるか", "title": "Aiming for a Good Life—An Analysis of Person‐Centred Care in an Integrated Home Healthcare Model", "url": "https://doi.org/10.1155/hsc/8828230", "authors": "Lina Emmesjö ほか", "venue": "Health & Social Care in the Community", "date": "2026-11-28", "sjr": 0.984, "citescore": 6.7, "citescore_year": "2025", "theme": "包摂的コミュニティ・社会", "theme_no": 4}, {"rank": 49, "headline": "AIは孤独を補う道具か、社交不安との関係を整理", "title": "Is AI a Compensatory Tool? A Systematic Review of Social Anxiety, Loneliness, and Problematic AI Use", "url": "https://doi.org/10.1007/s11469-026-01770-9", "authors": "Berkan Can Kara ほか", "venue": "International Journal of Mental Health and Addiction", "date": "2026-11-28", "sjr": 1.102, "citescore": 12.8, "citescore_year": "2025", "theme": "包摂的コミュニティ・社会", "theme_no": 4}], "jnl_notable": [{"rank": 1, "field": "経営学", "headline": "「XはYの新しい形」型の定型句は広告で効く", "title": "Snowclones: Using cultural capital to engage and persuade", "url": "https://doi.org/10.1002/jcpy.70046", "authors": "Matilde Rapezzi ほか", "venue": "Journal of Consumer Psychology", "date": "2026-11-29", "sjr": 5.284, "citescore": 12.3, "citescore_year": "2025", "why": "スノークローンは「X is the new Y」のように文化に由来し差し替えのきく定型の言い回しである。ブランドがよく知られた句を少し変えて使うことが報われるのかを、6万件を超えるSNSの投稿の分析と追加の実験で調べた。さまざまな型で、スノークローンの使用は反応と態度を高め、それは普通の言葉よりも文化資本を強く示せるためだった。ただし消費者がその型を知らないと逆効果になる。"}, {"rank": 2, "field": "組織行動・心理的安全性", "headline": "余暇のクラフティングはパートナーの創造性も高める", "title": "When One's Leisure Positively Transforms Others: An Actor–Partner Interdependence Model of Actor Leisure Crafting and Partner Work Creativity", "url": "https://doi.org/10.1002/job.70136", "authors": "Paraskevas Petrou ほか", "venue": "Journal of Organizational Behavior", "date": "2026-11-29", "sjr": 3.999, "citescore": 14.2, "citescore_year": "2025", "why": "自律的な目標設定・学習・人とのつながりを目指して余暇を主体的に作る「余暇クラフティング」の効果は本人だけで調べられてきた。共働きの257組の夫婦をベイズの行為者-パートナー相互依存モデル（APIM）で分析し、一方の余暇クラフティングが本人の認知的柔軟性を通じて相手に伝わり、相手の仕事での創造性を高める経路を支持した。前向きな気分の経路は支持されなかった。余暇の経験を相手と話すと伝わりが強まると予測した。"}, {"rank": 3, "field": "社会学", "headline": "子の家事は親の家事の時間とそろって動く", "title": "Children's Housework and the Timing of Parents' Paid Work and Housework: Evidence From Matched Time Diaries in Japan, South Korea, Italy, Spain, and the United Kingdom", "url": "https://doi.org/10.1111/1468-4446.70197", "authors": "Matthew Henglong Luo ほか", "venue": "British Journal of Sociology", "date": "2026-11-28", "sjr": 1.365, "citescore": 5.2, "citescore_year": "2025", "why": "日本・韓国・イタリア・スペイン・英国の親子の対応した生活時間日誌で、子どもの家事が親の有償労働と家事の時間とどう関係するかを、同じ日の時間帯ごとの固定効果モデルで調べた。親が働いて不在のときに子が補う「補償」より、親の家事に子の家事がそろう「協調」が全ての国と親子の性別の組で見られた。母の有償労働と娘の家事の正の関連はイタリア・スペイン・韓国・日本にあったが、息子にはどの国でもなかった。父の家事との関連は母より強い傾向があった。"}, {"rank": 4, "field": "工学", "headline": "テルミット溶接レールの疲労寿命は欠陥で大きく縮む", "title": "Fatigue‐Life Assessment and Critical Defect Size of Thermite‐Welded Rails Under High‐Speed Field Loads", "url": "https://doi.org/10.1155/stc/6889216", "authors": "Koochul Ji ほか", "venue": "Structural Control and Health Monitoring", "date": "2026-11-29", "citescore": 10.3, "citescore_year": "2025", "why": "高速（150・200 km/h）で使う60E1レールのテルミット溶接部の疲労寿命を、実験室の引張疲労試験と現地で測った動的応力のスペクトルを組み合わせて評価した。1.0 mmの欠陥がある場合の200万回の耐久応力は190 MPaで、欠陥のない値より約45%低く、硬さに基づく村上モデルは約20%過大に見積もった。200 km/hでは許される欠陥の寸法が大きく縮み、3.0 mmの欠陥は荷重の倍率が2.3を超えると目標の800 MGTを下回る。検出の閾値を1.0 mm未満にする保守の方針を示した。"}, {"rank": 5, "field": "経済学", "headline": "我慢強さと経済的な安定の関係は国によって違う", "title": "Delayed Gratification and Financial Well-Being Across Countries: The Moderating Role of Institutional and Cultural Context", "url": "https://doi.org/10.1177/10693971261510224", "authors": "Dorota Weziak-Bialowolska ほか", "venue": "Cross-Cultural Research", "date": "2026-11-29", "sjr": 0.688, "citescore": 4.4, "citescore_year": "2025", "why": "満足を先に延ばせる力（遅延報酬の選好）と経済的な成果の関係は、欧米の小さな横断調査に頼ってきた。22か国と1地域の10万人を超える成人の1年間隔の2波の縦断データ（2022〜2024年）で、遅延の選好が後の経済的な安定、物質的な安定、世帯所得の主観的な評価を高めるが、所得の上位5分の1に入ることとは関連しないことを示した。関連は、より発展した、個人主義的で、未来志向で、柔軟な社会ほど強かった。"}, {"rank": 6, "field": "経営学", "headline": "腐敗した環境で倫理を保つ公務員の手立て", "title": "Acting Ethically in Corrupt Environments", "url": "https://doi.org/10.1111/puar.70237", "authors": "Marylis C. Fantoni ほか", "venue": "Public Administration Review", "date": "2026-11-29", "sjr": 3.305, "citescore": 11.3, "citescore_year": "2025", "why": "組織や制度の対策ではなく、公務員が個人として腐敗をどう防げるかに注目した探索的研究である。第三者から誠実さを保つと認められた7か国の「道徳的模範」73人への半構造化面接から、腐敗への誘いの前・最中・後に使う12の主要な戦術を特定し、時系列の「道具箱」として整理した。"}, {"rank": 7, "field": "経営学", "headline": "植民地の歴史が窓口の公務員の裁量を形づくる", "title": "Postcolonial Discretion: How Colonial Legacies Shape Street‐Level Frontline Work in La Réunion", "url": "https://doi.org/10.1111/puar.70245", "authors": "Mathieu Molines ほか", "venue": "Public Administration Review", "date": "2026-11-29", "sjr": 3.305, "citescore": 11.3, "citescore_year": "2025", "why": "奴隷制と植民地化の歴史を持つフランスの海外県レユニオンの窓口の公務員38人への面接から、「ポストコロニアルな裁量」という概念を作った。誰の権威が前提とされ誰が示す必要があるかという位置の裁量、どの言語で応対するかという言語の裁量、規則とともに伝わらなかった前提を補う翻訳の裁量の3つで、裁量の条件の一部は組織が作るのではなく歴史から受け継がれると論じた。"}, {"rank": 8, "field": "経営学", "headline": "戦略の透明性は参加を通じて破壊的な革新を促す", "title": "It Is Open Now: How Open Strategy Drives Disruptive Innovation", "url": "https://doi.org/10.1111/radm.70069", "authors": "Kurt Matzler ほか", "venue": "R and D Management", "date": "2026-11-29", "sjr": 1.839, "citescore": 12.0, "citescore_year": "2025", "why": "既存企業は破壊的な革新の芽を見落としやすい。戦略づくりの透明性と参加（インクルージョン）を高める「オープン戦略」が破壊的な革新につながるかを、各国の経営幹部と取締役への調査で調べた。透明性は社内外の参加を可能にすることで間接的に破壊的な革新と結びつき、取締役会の多様性が社内の参加の効果を左右した。"}, {"rank": 9, "field": "経営学", "headline": "常識外れのAI動画ほど驚きで見る気を高める", "title": "The More Incongruent, the More Engaging? How Schema Incongruity of AI ‐Generated Short Videos Affects User Engagement Intention", "url": "https://doi.org/10.1002/cb.70292", "authors": "Zhenwei Liu ほか", "venue": "Journal of Consumer Behaviour", "date": "2026-11-29", "sjr": 1.667, "citescore": 10.1, "citescore_year": "2025", "why": "短い動画の場で、ばかげたAI生成の動画が高い関与を集める仕組みを、図式（スキーマ）との一致の理論から、3つの場面想定実験と1つのフィールド実験で調べた。図式との不一致が大きいほど関与の意図が高まり、知覚された驚きがこれを媒介し、認知欲求が調整した。"}, {"rank": 10, "field": "社会学", "headline": "鉱山の地質技術者に表れる性別と階級の構造", "title": "Inequality Regimes in Mining—Exploring Gender and Class in Geological Occupations", "url": "https://doi.org/10.1111/gwao.70306", "authors": "Samuel Heimann", "venue": "Gender, Work and Organization", "date": "2026-11-28", "sjr": 1.769, "citescore": 7.4, "citescore_year": "2025", "why": "北欧の鉱山で働く地質技術者への民族誌的な面接と観察から、職業の性別体制と組織の不平等体制がどう交わるかを調べた。地質技術者は鉱山の中で自律性・時間の裁量・柔軟な働き方を持つ階級的に恵まれた立場にあり、男性を中心に家庭の責任と仕事の両立を、野外調査・冒険・移動という男性的な職業の象徴を崩さずに実現していた。階級の序列は労働者階級の職種との関係で男らしさの見え方も形づくっていた。"}, {"rank": 11, "field": "機械学習", "headline": "LLMが作る制御フロー図でテストを自動生成", "title": "LLMCFG-TGen: Using LLM-Generated Control Flow Graphs to Automatically Create Test Cases from Use Cases", "url": "https://doi.org/10.1145/3872275", "authors": "Zhenzhen Yang ほか", "venue": "ACM Transactions on Software Engineering and Methodology", "date": "2026-11-28", "sjr": 1.59, "citescore": 11.6, "citescore_year": "2025", "why": "自然言語のユースケースの記述からテストケースを作る方法として、LLMにユースケースをJSON形式の制御フロー図（CFG）に変換させ、図をたどって実行の経路を取り出し、経路からテストケースを作る3段の方法LLMCFG-TGenを提案した。6つのユースケースのデータセットで、2つの比較手法より完全で構造の一貫したテストケースを作り、LLMと実務者の両方の評価でも網羅性と論理の一貫性が高かった。"}, {"rank": 12, "field": "組織行動・心理的安全性", "headline": "国際農業研究の女性リーダーが置かれる型", "title": "Managing Equally: Gender, Coloniality, and Leadership in International Agricultural Research for Development", "url": "https://doi.org/10.1111/gwao.70307", "authors": "Ida Arff Tarjem ほか", "venue": "Gender, Work and Organization", "date": "2026-11-28", "sjr": 1.769, "citescore": 7.4, "citescore_year": "2025", "why": "国際的な農業研究開発の事業の質的事例研究から、グローバルサウスの女性リーダーの経験を描いた。女性リーダーは、世話をする「母」や従順さを評価される「ペット」といった狭い型に押し込められ、主体的で率直に振る舞うと家父長制と植民地主義の序列への「脅威」と見なされがちだった。女性を増やすという言葉を越え、離職につながる構造と制度の不平等に取り組む実践を示した。"}, {"rank": 13, "field": "社会学", "headline": "アフリカ系移民がマオリとの関係で帰属を築く", "title": "Weaving whakapapa and creating belonging: An exploration of relationality between tangata whenua and African tangata tiriti", "url": "https://doi.org/10.1177/14687968261509401", "authors": "Chidiogo Umennuihe ほか", "venue": "Ethnicities", "date": "2026-11-29", "sjr": 0.718, "citescore": 4.0, "citescore_year": "2025", "why": "ニュージーランドで、ワイタンギ条約に基づき移民を「条約の人々（tangata tiriti）」と位置づける枠組みから、アフリカ系移民がマオリ中心の関係を通じて帰属感を築く道を論じた。ウブントゥの哲学とマオリの関係性の世界観の響き合いを、植民地化や土地の収奪の共通の経験に基づいて検討し、条約を学びマオリの自己決定を支える責任を担うことが帰属を強めると結論した。"}, {"rank": 14, "field": "化学・材料", "headline": "硫黄の廃棄物の電気分解でCO2を低電圧で鉱物化", "title": "Electrolysis of Sulfur Waste to Capture and Store CO2", "url": "https://doi.org/10.1021/jacs.6c19048", "authors": "Douglas J. D. Pimlott ほか", "venue": "Journal of the American Chemical Society", "date": "2026-11-28", "sjr": 5.491, "citescore": 22.0, "citescore_year": "2025", "why": "水の電気分解で酸と塩基を作り、酸でケイ酸塩鉱物を溶かし塩基でCO2を鉱物化する方法は、高い電流密度では4 Vを超える電圧が必要だった。水の代わりに硫黄の廃棄物（亜硫酸塩）を酸化すると電位が大きく下がることを使い、2.2 VでCO2の回収と鉱物化を連続で行う電解槽を示した。濃いケイ酸塩鉱物のスラリーを扱える膜を使い、CO2 1トンあたり5.4 MWhのエネルギーで回収と鉱物化を一体で行った。"}, {"rank": 15, "field": "化学・材料", "headline": "反強誘電体の分極の秩序で高効率の蓄電コンデンサ", "title": "Anion-Displacement Polar Order in Incommensurate Antiferroelectrics for Ultrahigh Efficiency Capacitive Storage", "url": "https://doi.org/10.1021/jacs.6c16599", "authors": "Yongbo Fan ほか", "venue": "Journal of the American Chemical Society", "date": "2026-11-28", "sjr": 5.491, "citescore": 22.0, "citescore_year": "2025", "why": "誘電体の蓄電コンデンサでは、高い蓄電密度と効率の両立が難しい。反強誘電体の母材の中に柱状のナノドメインを作り、電場に敏感な不整合な強誘電の秩序で放電を速め（26 ns）、陽イオンと陰イオンの局所の環境を調整して分極を保った。試作の積層セラミックコンデンサで、1600 kV/cmで効率97.1%、回収できる蓄電密度28 J/cm³超を得た。"}, {"rank": 16, "field": "経済学", "headline": "物言う株主に対抗するポイズンピルの増加", "title": "The rise of anti-activist poison pills", "url": "https://doi.org/10.1016/j.jfineco.2026.104406", "authors": "Ofer Eldar ほか", "venue": "Journal of Financial Economics", "date": "2026-11-28", "sjr": 18.748, "citescore": 20.7, "citescore_year": "2025", "why": "題名からみて、アクティビスト（物言う株主）への対抗を目的とするポイズンピル（買収防衛策）が増えた背景と影響を扱う研究（抄録なし）。"}, {"rank": 17, "field": "組織行動・心理的安全性", "headline": "過重と過少の負荷と疲労の相互作用を極限環境で", "title": "Reciprocal effects between workload stressors and fatigue: dynamically modelling overload and underload in an extreme work environment", "url": "https://doi.org/10.1080/02678373.2026.2765843", "authors": "Belinda S. Cham ほか", "venue": "Work & Stress", "date": "2026-11-29", "sjr": 2.762, "citescore": 15.1, "citescore_year": "2025", "why": "題名からみて、極限の作業環境で、仕事の負荷の過重と過少というストレス要因と疲労の相互の影響を動的にモデル化した研究（抄録なし）。"}, {"rank": 18, "field": "開発経済学", "headline": "民主化はインドネシアの村の政治の応答性を高めたか", "title": "Democratization and political responsiveness: Evidence from Indonesian villages", "url": "https://doi.org/10.1016/j.jdeveco.2026.103972", "authors": "Curtis Morrill", "venue": "Journal of Development Economics", "date": "2026-11-28", "citescore": 8.2, "citescore_year": "2025", "why": "題名からみて、インドネシアの村を対象に、民主化が政治の応答性を高めたかを実証した研究（抄録なし）。"}, {"rank": 19, "field": "開発経済学", "headline": "途上国でのハードディスカウント店の拡大の効果", "title": "Retail expansion in developing countries: Evidence from hard discount stores", "url": "https://doi.org/10.1016/j.jdeveco.2026.103955", "authors": "Lukas Delgado-Prieto ほか", "venue": "Journal of Development Economics", "date": "2026-11-28", "citescore": 8.2, "citescore_year": "2025", "why": "題名からみて、途上国でハードディスカウント店（低価格の小売）が広がることの効果を実証した研究（抄録なし）。"}, {"rank": 20, "field": "機械学習", "headline": "小学校の教師はAI教材の事実の誤りを見抜きにくい", "title": "Primary school teachers poorly detect factual errors in AI-generated educational content", "url": "https://doi.org/10.1016/j.caeai.2026.100700", "authors": "Xiaoxuan Liu ほか", "venue": "Computers and Education: Artificial Intelligence", "date": "2026-11-28", "sjr": 7.083, "citescore": 43.3, "citescore_year": "2025", "why": "題名からみて、小学校の教師がAIの作った教材の事実の誤りをうまく見抜けないことを示した研究（抄録なし）。"}, {"rank": 21, "field": "経営学", "headline": "信頼される側の誤認への脆さという信頼の倫理", "title": "The Trustee’s Vulnerability to Misrecognition: On the Moral Meanings and Dynamics of Trust Relationships", "url": "https://doi.org/10.1007/s10551-026-06536-w", "authors": "Marijn Knieriem ほか", "venue": "Journal of Business Ethics", "date": "2026-11-29", "sjr": 3.138, "citescore": 15.9, "citescore_year": "2025", "why": "題名からみて、信頼関係で信頼される側（受託者）が誤って認識されることへの脆さから、信頼の道徳的な意味と動きを論じる研究（抄録なし）。"}, {"rank": 22, "field": "統計学", "headline": "欠測のある確認的因子分析で機械学習の多重代入は優れるか", "title": "Are the Machine Learning-Based Multiple Imputation Methods Superior to the Parametric Imputation Methods for Confirmatory Factor Analysis With Missing Data?", "url": "https://doi.org/10.1177/01466216261513138", "authors": "Tuncay Yanarateş", "venue": "Applied Psychological Measurement", "date": "2026-11-29", "sjr": 1.287, "citescore": 2.8, "citescore_year": "2025", "why": "題名からみて、欠測のある確認的因子分析で、機械学習に基づく多重代入法がパラメトリックな代入法より優れるかを比べた研究（抄録なし）。"}, {"rank": 23, "field": "機械学習", "headline": "生成AIとの対話のプロンプトの考え方を整理する", "title": "Clarifying Prompt Engineering for Direct User Interactions with Generative AI: An Integrative Review of Prompting Logics and the GRIP Framework", "url": "https://doi.org/10.1016/j.caeai.2026.100699", "authors": "Muhammad Ali ほか", "venue": "Computers and Education: Artificial Intelligence", "date": "2026-11-28", "sjr": 7.083, "citescore": 43.3, "citescore_year": "2025", "why": "題名からみて、利用者が生成AIと直接やりとりするときのプロンプトの論理を統合的に整理し、GRIPという枠組みを示したレビュー（抄録なし）。"}, {"rank": 24, "field": "社会学", "headline": "公衆衛生の新技術への期待にある両義性", "title": "Algorithmic Ambivalence: Expectations of New Technologies in Public Health", "url": "https://doi.org/10.1111/1467-9566.70301", "authors": "Rachel Rowe", "venue": "Sociology of Health and Illness", "date": "2026-11-29", "sjr": 1.18, "citescore": 5.4, "citescore_year": "2025", "why": "題名からみて、公衆衛生での新しい技術（アルゴリズム）への期待にある両義的な受け止めを論じる研究（抄録なし）。"}, {"rank": 25, "field": "工学", "headline": "行列を使わない動的緩和法でケーブルとストラットの構造", "title": "Matrix-free dynamic relaxation for loaded and actuated prestressed cable-strut structures: Dai-Yuan coefficient mapping and adaptive globalization", "url": "https://doi.org/10.1016/j.engstruct.2026.124237", "authors": "Pei Zhang ほか", "venue": "Engineering Structures", "date": "2026-11-28", "citescore": 12.0, "citescore_year": "2025", "why": "題名からみて、荷重と作動を受けるプレストレスのケーブル・ストラット構造を、行列を作らない動的緩和法で解き、係数の対応づけと適応的な大域化を加えた方法（抄録なし）。"}, {"rank": 26, "field": "工学", "headline": "故障した4点接触玉軸受とロータの連成の非線形動特性", "title": "Coupled dynamic modeling and nonlinear dynamic characteristics of faulty four-point contact ball bearing-rotor system", "url": "https://doi.org/10.1016/j.ymssp.2026.115297", "authors": "Zihang Li ほか", "venue": "Mechanical Systems and Signal Processing", "date": "2026-11-28", "sjr": 2.342, "citescore": 17.6, "citescore_year": "2025", "why": "題名からみて、故障を持つ4点接触玉軸受とロータの系の連成した動力学モデルを作り、非線形の動特性を調べた研究（抄録なし）。"}, {"rank": 27, "field": "工学", "headline": "溶接アルミ合金管のコンクリート充填柱の偏心圧縮", "title": "Behaviour of concrete-filled welded aluminum alloy tubular columns under eccentric compression", "url": "https://doi.org/10.1016/j.istruc.2026.113653", "authors": "Yong Fang ほか", "venue": "Structures", "date": "2026-11-28", "sjr": 1.108, "citescore": 7.1, "citescore_year": "2025", "why": "題名からみて、コンクリートを充填した溶接アルミニウム合金の管の柱の偏心圧縮での挙動を調べた研究（抄録なし）。"}, {"rank": 28, "field": "工学", "headline": "合成構造のC形鋼ずれ止めのせん断耐力の予測", "title": "Failure-based shear capacity prediction for c-channel connectors in steel-concrete composite structures", "url": "https://doi.org/10.1016/j.istruc.2026.113648", "authors": "Jia-Bao Yan ほか", "venue": "Structures", "date": "2026-11-28", "sjr": 1.108, "citescore": 7.1, "citescore_year": "2025", "why": "題名からみて、鋼とコンクリートの合成構造でのC形鋼のずれ止めのせん断耐力を、破壊の形式に基づいて予測する研究（抄録なし）。"}, {"rank": 29, "field": "工学", "headline": "繊維補強ECCとコンクリート梁の界面の剥離の機構", "title": "Insights into interfacial debonding mechanism between textile-reinforced ECC and concrete beam: Experimental investigation and numerical simulation", "url": "https://doi.org/10.1016/j.istruc.2026.113641", "authors": "Weiwen Li ほか", "venue": "Structures", "date": "2026-11-28", "sjr": 1.108, "citescore": 7.1, "citescore_year": "2025", "why": "題名からみて、織物で補強した高靱性セメント複合材料（ECC）とコンクリート梁の界面の剥離の機構を、実験と数値計算で調べた研究（抄録なし）。"}, {"rank": 30, "field": "工学", "headline": "空気膜の組立梁の内圧に依存する部分合成の曲げ", "title": "Pressure-dependent partial-interaction bending of triangularly packed inflatable built-up beams: An incremental formulation, three-point-bending experiments, and finite-element assessment", "url": "https://doi.org/10.1016/j.tws.2026.116063", "authors": "Mingzhi Liu ほか", "venue": "Thin-Walled Structures", "date": "2026-11-28", "sjr": 1.734, "citescore": 12.0, "citescore_year": "2025", "why": "題名からみて、三角形に束ねた空気膜の組立梁の、内圧に依存する部分合成の曲げを、増分の定式化、3点曲げ実験、有限要素で評価した研究（抄録なし）。"}, {"rank": 31, "field": "工学", "headline": "スケールド境界有限要素法で傾斜機能シェルの熱弾性", "title": "Accurate thermoelastic analysis of functionally graded shells by the scaled boundary finite element method", "url": "https://doi.org/10.1016/j.tws.2026.116024", "authors": "Hanzhe Lu ほか", "venue": "Thin-Walled Structures", "date": "2026-11-28", "sjr": 1.734, "citescore": 12.0, "citescore_year": "2025", "why": "題名からみて、傾斜機能材料のシェルの熱弾性解析を、スケールド境界有限要素法で精度よく行う方法（抄録なし）。"}, {"rank": 32, "field": "工学", "headline": "原竹の稈の埋め込み挙動を実験で調べる", "title": "Experimental investigation on the embedment behaviors of raw bamboo culm", "url": "https://doi.org/10.1016/j.istruc.2026.113654", "authors": "Yue-feng Kou ほか", "venue": "Structures", "date": "2026-11-28", "sjr": 1.108, "citescore": 7.1, "citescore_year": "2025", "why": "題名からみて、加工しない竹の稈の埋め込み（めり込み）挙動を実験で調べた研究（抄録なし）。"}, {"rank": 33, "field": "経営学", "headline": "経済政策の不確実性と国有の所有がCSRに与える影響", "title": "Economic Policy Uncertainty, State Ownership and Corporate Social Responsibility", "url": "https://doi.org/10.1111/beer.70166", "authors": "Xianyi Long ほか", "venue": "Business Ethics, the Environment and Responsibility", "date": "2026-11-29", "sjr": 1.192, "citescore": 9.1, "citescore_year": "2025", "why": "題名からみて、経済政策の不確実性と国有の所有が企業の社会的責任（CSR）の活動にどう影響するかを調べた研究（抄録なし）。"}], "data_related": [{"rank": 1, "headline": "医療費の上昇が社会の信頼を下げるかを再現", "title": "Replication package for \"Do Rising Medical Costs Lower Trust? State Cost Exposure, Generalized Trust, and Trust in Government in the United States, 1992–2020\"", "url": "https://doi.org/10.5281/zenodo.24635953", "authors": "Bayraktar, Murat", "venue": "Zenodo", "date": "2026-11-28", "summary": "米国で医療費の上昇が一般的信頼と政府への信頼を下げるかを調べた論文（1992〜2020年）の再現パッケージ（v1.1）。表と図を作るStataのdoファイル、州とセンサス区分の曝露のファイル、推定値と推定ログを含む。曝露は州の入院・処方薬・個人医療の1人あたり支出（1991〜2020年）、インスリン価格指数（2000〜2019年）、被用者の保険料負担、結果はANESの一般的信頼と政府への信頼など。CC BY 4.0。", "kind": "data", "theme": "包摂的コミュニティ・社会", "theme_no": 4}, {"rank": 2, "headline": "AI曝露の高い職業で就業が減ったかを再現", "title": "Replication package for \"Occupational AI exposure and paid work around ChatGPT's release in a UK household panel\"", "url": "https://doi.org/10.5281/zenodo.24648597", "authors": "Naqvi ほか", "venue": "Zenodo", "date": "2026-11-29", "summary": "英国の世帯パネルUnderstanding Societyで、パンデミック前に雇用されていた人を追い、言語モデルへの曝露の高い職業の人がChatGPTの公開（2022年12月）の前後で有償の仕事を持たなくなったかを調べた論文の再現パッケージ（v2.0.0）。前5か月と後12か月を前年の同じ月と比べる。表1〜6と図1を集計ファイルから作り直すPythonのスクリプトを含み、個票での再推定には利用許諾のある個票が要る。CC BY 4.0とMIT。", "kind": "data", "theme": "職場AI・組織行動", "theme_no": 7}, {"rank": 3, "headline": "LLMの注釈で集団比較の結論が変わるか監査", "title": "Reproduction materials for an audit of LLM-labelled trust and distrust across 39 Reddit communities", "url": "https://doi.org/10.5281/zenodo.24650072", "authors": "Zhan, Hong", "venue": "Zenodo", "date": "2026-11-29", "summary": "Redditの39の共同体で生成AIへの信頼と不信をLLMで判定した2段階の注釈の公開データについて、共同体の比較の結論がLLMの注釈に頑健かを監査した研究の再現資料（v2.0.0）。英語と中国語の原稿、補足表S1〜S16、図4点、Pythonの分析・検証のスクリプト、データの説明、実行ログを含む。対象は230,567件の分類記録と135,057件の次元の記録。元データはZenodoの別の記録。CC BY 4.0。", "kind": "data", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 4, "headline": "韓国の公式統計の集計表から作った合成企業データ", "title": "가상 기업 자료: 한국 제조업·전문 과학 기술 서비스업 2024 (Synthetic firm-level records for Korean manufacturing and professional, scientific and technical services, 2024)", "url": "https://doi.org/10.5281/zenodo.24652090", "authors": "syntab-kr", "venue": "Zenodo", "date": "2026-11-29", "summary": "韓国の公式統計（KOSIS）の公表済みの集計表から生成した、製造業611,107社と専門・科学・技術サービス業355,406社（2024年）の合成の企業単位の記録（v4.1）。テンプレートによる韓国語の企業の説明を付け、v4.1では例示の280社に公開のペルソナデータに基づく経営者の属性を加えた。実在の企業でも統計でもない。コードはMIT、データと文書はCC BY 4.0。GitHubに関連のリポジトリ。", "kind": "data", "theme": "会計情報科学", "theme_no": 2}, {"rank": 5, "headline": "小地域の健康推計が人口構成以上を捉えるか検証", "title": "Code and data for: Census Demographics and Neighborhood Variation in Modeled Census Tract Health Estimates", "url": "https://doi.org/10.5281/zenodo.24631409", "authors": "Liu ほか", "venue": "Zenodo", "date": "2026-11-28", "summary": "米国CDCのPLACES（2025年版、40指標）の国勢調査区ごとの健康の推計値の郡内のばらつきが、人口構成だけでどこまで再現されるかを調べた研究の分析コード・派生データ・結果（v1.0.0）。国勢調査とACSの人口・教育・貧困だけの複製モデルを一部の州で当てはめ他の州で評価し、ACSが同じ区で直接測る9指標では標本誤差を補正する。歴史的なレッドライニングの分析も含む。MIT。", "kind": "data", "theme": "包摂的コミュニティ・社会", "theme_no": 4}, {"rank": 6, "headline": "米国393都市圏の住宅費・所得・生活費の一覧", "title": "U.S. Metro Area Housing, Income and Cost of Living Dataset 2025 (Metro Research)", "url": "https://doi.org/10.5281/zenodo.24645220", "authors": "Metro Research", "venue": "Zenodo", "date": "2026-11-29", "summary": "米国の393の大都市統計地域について、ACSの2025年1年推計による住宅・所得・生活費の数値を1行1都市圏でまとめたデータ（v2025.1）。人口、通勤時間、教育、失業、貧困、在宅勤務の割合、世帯所得・家賃・住宅価格の中央値、所得に占める家賃、2021年からの変化、地域価格指数（2024年）、物価で調整した所得、公正市場家賃（2026年度）、家賃の支払いに要る労働時間を含む。CC BY 4.0。", "kind": "data", "theme": "都市・インフラ政策", "theme_no": 6}, {"rank": 7, "headline": "誤りを仕込んだサービス品質と満足の合成調査", "title": "MoMo-SQ: A synthetic mobile money service quality and customer satisfaction survey dataset with planted data quality errors", "url": "https://doi.org/10.5281/zenodo.24637643", "authors": "Boateng, Richard", "venue": "Zenodo", "date": "2026-11-28", "summary": "ガーナのモバイルマネーを模した利用者調査の合成データ（v1.0.0）。人を調査しておらず、3つの事業者と48の代理店も架空。サービス品質の7次元（24のリッカート項目）、総合満足、推奨意向、利用の特徴、属性を含み、559件の生データ、30件の予備調査、代理店などの参照表がある。データの品質の誤りを意図的に仕込んである。教育と手法開発のため。CC BY 4.0。", "kind": "data", "theme": "サービス・マーケティング", "theme_no": 3}, {"rank": 8, "headline": "判定役のLLMを替えると欠陥の検出が変わる", "title": "Replication package for \"Same Procedure, Different Judge: How the Choice of Judge Model Changes Defect Detection in Skill Validation\"", "url": "https://doi.org/10.5281/zenodo.24632069", "authors": "Han, Jintak", "venue": "Zenodo", "date": "2026-11-28", "summary": "同じ検証手順でも判定役のモデルを替えると、エージェントのスキルの欠陥の検出が変わるかを調べた原稿の再現パッケージ。2026年11月21日に凍結した事前登録と逸脱の記録、判定の再審査の資料（標本、審査の資料、判定役ごとの出力と統合した判定）、3つのモデル系統での手順の再実行の資料、意味の照合のクラスタ、分析スクリプトと機械可読の結果、原稿を含む。CC BY 4.0。", "kind": "data", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 9, "headline": "文書分析AIの過去の評価を使い回せる条件", "title": "When Can a Prior Evaluation Travel? Labeling Budgets, Reviewer Capacity, and Requalification of Document-Analysis Assistants: Replication Data, Code, and Results", "url": "https://doi.org/10.5281/zenodo.24634932", "authors": "Oktenli, Burak", "venue": "Zenodo", "date": "2026-11-28", "summary": "文書分析の支援AIの過去の評価を、分布の変化のもとでいつ再利用できるかを、受け入れの抜き取り検査、ラベル付けの予算、選択的予測、逐次の監視、審査者の負担から調べた原稿の再現パッケージ（v1.3）。Pythonのコード、固定した乱数の種、17,280件の通知の合成テストベッド、米国の官報の公開APIから集めた540件の通知、参照ラベルとその改訂の記録、モンテカルロの結果を含む。MITとCC BY 4.0。", "kind": "data", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 10, "headline": "ガードレールの得点から安全の主張までを監査", "title": "Replication package for \"From Guardrail Scores to Safety Claims: A Five-Step Measurement Audit for Large Language Model Agent Guardrails\"", "url": "https://doi.org/10.5281/zenodo.24653176", "authors": "Bao ほか", "venue": "Zenodo", "date": "2026-11-29", "summary": "LLMエージェントのガードレール（安全の判定器）の得点を安全の主張に結びつけるまでを5段階で監査した原稿の再現パッケージ。3つの構成による5,962件の行動の凍結した予測、330件の二重注釈の標本と125課題の全数の注釈、採点・検証のスクリプト、実行ログ、30の対比の両側区間、全ファイルのSHA-256を含む。推論をやり直さずに主要な結果を再計算できる。CC BY 4.0とMIT。", "kind": "data", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 11, "headline": "多段RAGの予測と二重判定・人の監査の一式", "title": "Replication Archive: From Diagnosis to Mitigation in Multi-Hop RAG (Code, 175 Model Prediction Files, Dual-Judge Outputs, and 480-Item Human Audit)", "url": "https://doi.org/10.5281/zenodo.24643375", "authors": "Zhai ほか", "venue": "Zenodo", "date": "2026-11-29", "summary": "多段推論の質問応答での検索拡張生成（RAG）について、証拠の渡し方、文脈の構成への敏感さ、意味の評価を切り分けた原稿の再現資料（v1.0.0）。6つの公開モデルと4つの質問群（12,849問）の175の予測ファイル（250,546件）、2つの判定役のLLMの評価、480項目の人による監査、図表を作り直すスクリプトを含む。CC BY 4.0。", "kind": "data", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 12, "headline": "同じ著者の論文の文体はChatGPT後に変わったか", "title": "Same authors, changing prose: scientific writing before and after ChatGPT — derived data and reproducibility code", "url": "https://doi.org/10.5281/zenodo.24637327", "authors": "Kejriwal, Mayank", "venue": "Zenodo", "date": "2026-11-28", "summary": "2021〜2025年に投稿されたAI関連のarXiv論文で、同じ著者のChatGPT前後の文体を比べた観察研究の派生データと再現コード。20の文章の数値特徴、arXivの識別子、前後の組の割り当て、除外の記録、統計の出力を含む。2,696本の候補のうち2,472本に特徴があり、完全な組は1,154組、時期で絞った最終の分析は555群の824組。CC BY 4.0。", "kind": "data", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 13, "headline": "回転する弾性弦の反跳のゼロを予測した計算一式", "title": "Data and code for \"Predicting the first finite-pulse recoil zero of a rotating elastic string\"", "url": "https://doi.org/10.5281/zenodo.24637094", "authors": "Wang, Zhongfei", "venue": "Zenodo", "date": "2026-11-28", "summary": "端に質量のある回転する弾性弦で、有限のパルスを与えたときの最初の反跳のゼロを予測する原稿（振動学の論文誌に投稿）の補足データとシミュレーションのコード（v1.0）。図表の元データ、抽出・監査・作図のスクリプト、各段階のモデルの封印した予測と検証用の保留の記録を含む。結果は解析と数値計算で、実験ではない。公開のトラスのベンチマークは再配布していない。CC BY 4.0。", "kind": "data", "theme": "確率動力学・計算力学", "theme_no": 8}, {"rank": 14, "headline": "地形を足しても崩壊の検出は伸びない否定的結果", "title": "LCA-Net: reproducibility package (code, partitions, audit ledger and data card)", "url": "https://doi.org/10.5281/zenodo.24641332", "authors": "Li ほか", "venue": "Zenodo", "date": "2026-11-29", "summary": "光学画像とDEMから斜面崩壊を切り出す軽量なネットワークLCA-Netの原稿の再現パッケージ（v1.0）。Bijieの崩壊のベンチマーク（Hezhangを保留）で、地形の入力を足しても精度の改善はIoUで0.055以下で、地形をブロック単位でシャッフルした対照のほうが0.008高かったという否定的な結果を示す。学習・評価のコード、58の分割の目録、監査の台帳、データカードを含む。MIT。", "kind": "data", "theme": "確率動力学・計算力学", "theme_no": 8}, {"rank": 15, "headline": "衛星画像とInSARの取得・処理を一つにまとめる", "title": "PyGeoFetch: A Unified Python Framework for Multi-Provider Satellite Data Acquisition, Pre-download Quality Control, and Geospatial Processing", "url": "https://doi.org/10.5281/zenodo.24646629", "authors": "Appiah Kubi ほか", "venue": "Zenodo", "date": "2026-11-29", "summary": "地球観測データを、ダウンロードの前にメタデータから分析に使えるかを判断し、合格したものを取得・処理するオープンソースのPythonパッケージ（v2.7.3）。多数のアーカイブの検索、検証つきの転送、SAR・InSAR・光学の処理を一つのデータモデルにまとめ、実行ごとの来歴を記録する。v2.7.3では破損した圧縮ファイルを受け入れてしまう不具合を直した。MIT。GitHubに関連のリポジトリ。", "kind": "data", "theme": "確率動力学・計算力学", "theme_no": 8}, {"rank": 16, "headline": "工場の管理慣行と予備の生産能力のシミュレーション", "title": "Run E4: code, simulation results and registered analysis of an agent-based model of management practices and spare capacity in manufacturing plants (model v7.1)", "url": "https://doi.org/10.5281/zenodo.24649987", "authors": "Coelho, Denis A.", "venue": "Zenodo", "date": "2026-11-29", "summary": "製造工場の管理慣行と予備の生産能力の置き方を調べるエージェントベースモデル（v7.1）の、事前登録した一回の実行E4のコード・結果・分析（v1.0）。26,570の試験群×1,600回（4,250万回）を共通の100の乱数の種で実行した。登録したコード一式、結果を見る前にSHA-256を記録した分析スクリプトとその出力、結果のあとの探索的な分析、生の記録を含む。CC BY 4.0とMIT。", "kind": "data", "theme": "会計情報科学", "theme_no": 2}, {"rank": 17, "headline": "AIの個別化とプライバシーで顧客生涯価値を試算", "title": "Markov Chain Loyalty Simulator: Interactive Software for AI Personalization and Privacy-Risk Trade-offs in Customer Loyalty", "url": "https://doi.org/10.5281/zenodo.24653686", "authors": "Pramesthi ほか", "venue": "Zenodo", "date": "2026-11-29", "summary": "AIによる個別化とプライバシーのリスクの釣り合いを、顧客の行程の吸収マルコフ連鎖（初期・効用・満足・信頼・再購買・離脱の6状態）でモデル化した論文に付く、ブラウザで動くソフト。個別化の努力とプライバシー保護が推移確率を決め、基本行列からの解析解（継続期間、再購買の確率、顧客生涯価値など）、最大100万人のモンテカルロ、最適化を備える。CC BY 4.0。関連論文の記載なし。", "kind": "data", "theme": "サービス・マーケティング", "theme_no": 3}, {"rank": 18, "headline": "AIによる開発支援の効率をどう測るかのデータ", "title": "Replication Package: Benchmarking the Efficiency of AI-Assisted Software Development", "url": "https://doi.org/10.5281/zenodo.24633030", "authors": "Hohlweg, Niklas", "venue": "Zenodo", "date": "2026-11-28", "summary": "カールスルーエ工科大学の修士論文「AIを使ったソフトウェア開発の効率のベンチマーク」のデータ。249研究の系統的文献レビュー（検索、選定、符号化）、指標とデータセットの選定、3つの公開データの分析の表をCSVで収め、各列の型・単位・空欄の意味・対応する節を説明するデータ辞書を付ける。検索で得た記録は21,054件、選定の判断は25,682件。CC BY 4.0。", "kind": "data", "theme": "職場AI・組織行動", "theme_no": 7}, {"rank": 19, "headline": "LLMで交渉する自動運転車の嘘を見抜けるか", "title": "Code and data for the article \"Safety Filters Stop Collisions, Not Exploitation: Deception in LLM-Negotiated Intersection Crossing\"", "url": "https://doi.org/10.5281/zenodo.24636491", "authors": "El Omari ほか", "venue": "Zenodo", "date": "2026-11-28", "summary": "信号のない交差点で4台の自動運転車が自由文のメッセージで交渉し、ローカルのLLMが文をラベルに読み取る設定で、1台が嘘をつく場合を調べた論文のコード・データ・結果。LLMの判定役と、申告と計測の運動を照合する物理の層を比べた（30の種、7条件、4つの防御、840エピソード）。Colabのコード、シナリオ、LLMの出力、ログ、表、作図のスクリプトを含む。CC BY 4.0とMIT。", "kind": "data", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 20, "headline": "ユング全集を根拠つきでつないだ知識グラフ", "title": "The Symbolic World: a knowledge graph of C. G. Jung's Collected Works", "url": "https://doi.org/10.5281/zenodo.24646260", "authors": "Spendel, Damian", "venue": "Zenodo", "date": "2026-11-29", "summary": "C. G. ユングの全集の知識グラフ（v3.0.0）。11巻にわたる1,243のノード、5,134のエッジ、6,882の参照を持ち、各参照を段落番号と25語以内の原文の引用に結びつけ、提案したモデルと別の系統のモデルで判定し、全件を別の事業者のモデルで監査した。v3.0.0では人が100の参照を読んだ記録と訂正、SPARQLの問い合わせ窓口、RDFでの人の審査を加えた。CC BY 4.0。", "kind": "data", "theme": "LLM熟議・ペルソナ", "theme_no": 5}, {"rank": 21, "headline": "工業用地の用途転換の道筋と評価の基準", "title": "Pathways and Assessment Criteria for Changes in the Functional Use of Industrial Sites", "url": "https://doi.org/10.5281/zenodo.24647973", "authors": "Смолярчук ほか", "venue": "Zenodo", "date": "2026-11-29", "summary": "工業用地の機能の変化を、生産の維持と近代化、一部の転用、元の経済機能の完全な置き換えの3つの道筋に分け、その後の利用を評価する基準（土地の権利、用途、周辺との両立、建物の状態、交通の便、基盤設備、経済性、環境）をまとめた質的なデータ（v1.0）。転用の事例の比較の記述と、ウクライナの法の下での法定の地価と市場価値の区別を含む。CC BY 4.0。", "kind": "data", "theme": "都市・インフラ政策", "theme_no": 6}]}</script>
+<script id="archive-data" type="application/json">["2026-11-30", "2026-11-29", "2026-11-28", "2026-11-27", "2026-11-25", "2026-11-24", "2026-11-23", "2026-11-22", "2026-11-21", "2026-11-20", "2026-11-19", "2026-11-18", "2026-11-17", "2026-11-16", "2026-11-15", "2026-11-14", "2026-11-13", "2026-11-12", "2026-11-11", "2026-11-10", "2026-11-09", "2026-11-08", "2026-11-07", "2026-11-06", "2026-11-05", "2026-11-04", "2026-11-03", "2026-11-02", "2026-11-01", "2026-10-31", "2026-10-30", "2026-10-28", "2026-10-27", "2026-10-26", "2026-10-25", "2026-10-24", "2026-10-23", "2026-10-22", "2026-10-21", "2026-10-20", "2026-10-19", "2026-10-18", "2026-10-17", "2026-10-16", "2026-10-15", "2026-10-14", "2026-10-13", "2026-10-12", "2026-10-11", "2026-10-10", "2026-10-09", "2026-10-08", "2026-10-07", "2026-10-06", "2026-10-05", "2026-10-04", "2026-10-03", "2026-10-02", "2026-10-01", "2026-09-30", "2026-09-29", "2026-09-28", "2026-09-27", "2026-09-26"]</script>
+<script id="page-meta" type="application/json">{"kind": "archive"}</script>
+<script>
+(function () {
+  "use strict";
+  var REPORT = JSON.parse(document.getElementById("report-data").textContent);
+  var ARCHIVE = JSON.parse(document.getElementById("archive-data").textContent);
+  var META = JSON.parse(document.getElementById("page-meta").textContent);
+  if (REPORT.part1 && !REPORT.related) REPORT.related = REPORT.part1;  // reports made before the merge
+  if (REPORT.part2 && !REPORT.notable) REPORT.notable = REPORT.part2;
+  // two sources (preprints, journals), each with papers related to the owner's research and important papers;
+  // the last two groups are the layout of the reports of 2026-09-26
+  var GROUPS = [
+    { key: "pre", label: "プレプリント", parts: [["pre_related", "関連", "プレプリント：研究に関連する論文"], ["pre_notable", "注目", "プレプリント：注目分野の最先端"]] },
+    { key: "jnl", label: "論文誌", parts: [["jnl_related", "関連", "論文誌：研究に関連する論文"], ["jnl_notable", "注目", "論文誌：注目分野の最先端"]] },
+    { key: "data", label: "データ", parts: [["data_related", "関連", "オープンデータ：研究に関連する新着データセット"]] },
+    { key: "latest", label: "最新", parts: [["related", "関連", "最新：研究に関連する論文"], ["notable", "重要", "最新：分野を問わない重要論文"]] },
+    { key: "topj", label: "Top誌", parts: [["top", "関連", "Top誌（SJR上位10%）：研究に関連する論文"], ["top_notable", "重要", "Top誌（SJR上位10%）：分野を問わない重要論文"]] }
+  ];
+  var LABELS = [["p1", "(1) 一言で"], ["p2", "(2) 問い"], ["p3", "(3) 手法"], ["p4", "(4) 検証"], ["p5", "(5) 結果"], ["p6", "(6) 限界"]];
+  var BASIS_PILL = { "本文": "本文を読んだ解説", "抄録": "抄録の範囲の解説", "題名": "題名だけの情報" };
+  // a theme comes with its colour number (theme_no 1-8 -> --t1 ... --t8); the page holds no theme names of its own
+  function themeColor(it) { return it.theme_no ? "--t" + it.theme_no : "--accent-soft"; }
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  var groups = GROUPS.map(function (g) {
+    return { key: g.key, label: g.label, parts: g.parts.filter(function (p) { return (REPORT[p[0]] || []).length > 0; }) };
+  }).filter(function (g) { return g.parts.length > 0; });
+  var parts = [].concat.apply([], groups.map(function (g) { return g.parts; }));
+  var views = parts.map(function (p) { return p[0]; }).concat(["marks", "list"]);
+  function groupOf(view) {
+    for (var i = 0; i < groups.length; i++) {
+      for (var j = 0; j < groups[i].parts.length; j++) { if (groups[i].parts[j][0] === view) return groups[i]; }
+    }
+    return null;
+  }
+  var lastInGroup = store.get("pd-sub-v1", {});
+  var marks = store.get("pd-marks-v1", {});
+  var saved = store.get("pd-pos-" + REPORT.date, { view: views[0], index: 0 });
+  var start = { part1: "related", part2: "notable" }[saved.view] || saved.view;
+  var state = { view: views.indexOf(start) >= 0 ? start : views[0], index: saved.index || 0 };
+  var stage = document.getElementById("stage");
+  var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+  // date selector
+  document.getElementById("daylabel").textContent = " " + REPORT.date;
+  var sel = document.getElementById("datesel");
+  function fillDates(list) {
+    ARCHIVE = list;
+    while (sel.firstChild) sel.removeChild(sel.firstChild);
+    list.forEach(function (d, i) {
+      var o = el("option", null, d + (i === 0 ? "（最新）" : ""));
+      o.value = d; if (d === REPORT.date) o.selected = true; sel.appendChild(o);
+    });
+  }
+  fillDates(ARCHIVE);
+  // the current date list (older pages are not rebuilt every day); the list embedded in the page is the fallback
+  try {
+    fetch((META.kind === "archive" ? "../" : "") + "dates.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (list) { if (Array.isArray(list) && list.length) fillDates(list); })
+      .catch(function () {});
+  } catch (e) {}
+  sel.addEventListener("change", function () {
+    var d = sel.value, latest = ARCHIVE[0];
+    var href = META.kind === "archive" ? (d === latest ? "../index.html" : d + ".html") : (d === latest ? "index.html" : "archive/" + d + ".html");
+    location.href = href;
+  });
+
+  // tabs: 最新 / Top誌 / ★ / 一覧, and under a source the 関連 / 注目 sub-tabs
+  var tabs = document.getElementById("tabs"), subtabs = document.getElementById("subtabs");
+  function select(view) {
+    stopSpeech(false);
+    state.view = view; if (view !== "list") { state.index = 0; }
+    var g = groupOf(view);
+    if (g) { lastInGroup[g.key] = view; store.set("pd-sub-v1", lastInGroup); }
+    render(); window.scrollTo(0, 0);
+  }
+  function addTab(key, text, label, onClick) {
+    var b = el("button", "tab", text); b.type = "button"; b.dataset.view = key;
+    if (label) { b.setAttribute("aria-label", label); b.title = label; }
+    b.addEventListener("click", onClick);
+    tabs.appendChild(b);
+  }
+  groups.forEach(function (g) {
+    var n = g.parts.reduce(function (s, p) { return s + REPORT[p[0]].length; }, 0);
+    addTab("group:" + g.key, g.label + " " + n, null, function () {
+      var v = lastInGroup[g.key];
+      if (!g.parts.some(function (p) { return p[0] === v; })) v = g.parts[0][0];
+      select(v);
+    });
+  });
+  addTab("marks", "★", "あとで読む（★を付けた論文）", function () { select("marks"); });
+  addTab("list", "一覧", null, function () { select("list"); });
+
+  function items(view) {
+    if (view === "marks") return Object.keys(marks).map(function (k) { return marks[k]; }).sort(function (a, b) { return (b.markedAt || "").localeCompare(a.markedAt || ""); });
+    return REPORT[view] || [];
+  }
+  function current() { var list = items(state.view); return list[Math.max(0, Math.min(state.index, list.length - 1))]; }
+  function save() { store.set("pd-pos-" + REPORT.date, { view: state.view, index: state.index }); }
+
+  function renderTabs() {
+    var g = groupOf(state.view);
+    Array.prototype.forEach.call(tabs.children, function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.view === state.view || (!!g && b.dataset.view === "group:" + g.key)));
+    });
+    subtabs.innerHTML = "";
+    subtabs.hidden = !g || g.parts.length < 2;
+    if (g) g.parts.forEach(function (p) {
+      var b = el("button", "tab subtab", p[1] + " " + REPORT[p[0]].length); b.type = "button";
+      b.setAttribute("aria-pressed", String(p[0] === state.view));
+      b.addEventListener("click", function () { select(p[0]); });
+      subtabs.appendChild(b);
+    });
+  }
+
+  function labelled(cls, label, text) {
+    var p = el("p", cls); p.appendChild(el("span", "label", label)); p.appendChild(document.createTextNode(text)); return p;
+  }
+
+  function renderCard() {
+    var list = items(state.view);
+    stage.innerHTML = "";
+    var card = el("article", "card");
+    if (!list.length) {
+      card.appendChild(el("p", "empty", state.view === "marks"
+        ? "まだ★がありません。気になった論文で ☆ を押すと、ここにまとまります（この端末に保存）。"
+        : state.view === "data_related" ? "この日の新着データセットはありません。" : "この日の論文はありません。"));
+      stage.appendChild(card); updateControls(); return;
+    }
+    state.index = Math.max(0, Math.min(state.index, list.length - 1));
+    var it = list[state.index];
+    var head = el("div", "cardhead");
+    head.appendChild(el("span", "pos", (state.index + 1) + " / " + list.length + (it.rank ? "　" + it.rank + "位" : "")));
+    var chipText = it.theme || it.field || "";
+    if (chipText) {
+      var chip = el("span", "chip", chipText);
+      chip.style.background = "var(" + themeColor(it) + ")";
+      head.appendChild(chip);
+    }
+    card.appendChild(head);
+    card.appendChild(el("h1", "headline", it.headline || it.title));
+    var ex = it.explain;
+    if (ex) {
+      var basis = el("p", "basis");
+      basis.appendChild(el("span", "pill", (ex.short ? "短い解説・" : "") + (BASIS_PILL[ex.basis] || ex.basis || "")));
+      if (ex.preprint) basis.appendChild(el("span", "badge", "未査読プレプリント"));
+      if (ex.basis_note) basis.appendChild(el("span", null, ex.basis_note));
+      card.appendChild(basis);
+      LABELS.forEach(function (l, i) {
+        if (!ex[l[0]]) return;
+        var sec = el("section", "ex" + (i === 0 ? " first" : ""));
+        sec.appendChild(el("h2", null, l[1]));
+        sec.appendChild(el("p", null, ex[l[0]]));
+        card.appendChild(sec);
+      });
+      if (ex.fun) {
+        var fun = el("section", "ex fun");
+        fun.appendChild(el("h2", null, "面白いポイント"));
+        fun.appendChild(el("p", null, ex.fun));
+        card.appendChild(fun);
+      }
+      if (ex.unverified) card.appendChild(labelled("unverified", "確認できなかった点", ex.unverified));
+    } else if (it.summary) {
+      if (it.kind === "data") {
+        var dbasis = el("p", "basis");
+        dbasis.appendChild(el("span", "pill", "オープンデータ"));
+        dbasis.appendChild(el("span", null, "リポジトリに登録された説明をもとに要約"));
+        card.appendChild(dbasis);
+      }
+      card.appendChild(el("p", "summary", it.summary));
+      if (it.venue === "e-Stat") card.appendChild(el("p", "meta", "このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。"));
+    } else {
+      card.appendChild(el("p", "empty", "この論文の解説はまだありません。"));
+    }
+    if (it.why) card.appendChild(labelled("reason", "重要な理由", it.why));
+    var orig = el("p", "orig");
+    var a = el("a", null, it.title); a.href = it.url; a.target = "_blank"; a.rel = "noopener";
+    orig.appendChild(a); card.appendChild(orig);
+    // three texts to hand on: a question for an AI, a note for another person, a reproduction request for an AI
+    var askrow = el("div", "askrow"), askStatus = el("p", "askstatus");
+    askStatus.setAttribute("aria-live", "polite");
+    HANDOFFS.forEach(function (h) {
+      var b = el("button", "ask"); b.type = "button";
+      h.label.forEach(function (part, i) {
+        if (i) b.appendChild(document.createElement("wbr"));
+        b.appendChild(document.createTextNode(part));
+      });
+      b.addEventListener("click", function () { copyText(h.make(it), askStatus, h.done); });
+      askrow.appendChild(b);
+    });
+    card.appendChild(askrow); card.appendChild(askStatus);
+    var metrics = [it.sjr ? "SJR " + it.sjr : "", it.citescore ? "CiteScore " + it.citescore + (it.citescore_year ? "（" + it.citescore_year + "）" : "") : ""].filter(Boolean).join("・");
+    var venue = (it.venue || "") + (metrics ? "（" + metrics + "）" : "");
+    card.appendChild(el("p", "meta", [it.authors, venue, it.date].filter(Boolean).join("｜") + (it.fromDate ? "｜" + it.fromDate + " のレポート" : "")));
+    if (state.view === views[0] && state.index === 0 && REPORT.intro) card.appendChild(el("p", "intro", REPORT.intro));
+    stage.appendChild(card);
+    updateControls();
+  }
+
+  function renderList() {
+    stage.innerHTML = "";
+    var wrap = el("div", "list");
+    parts.forEach(function (p) {
+      var list = items(p[0]);
+      wrap.appendChild(el("div", "label", p[2] + "（" + list.length + "）"));
+      list.forEach(function (it, i) {
+        var row = el("button", "row"); row.type = "button";
+        row.appendChild(el("span", "n", String(i + 1)));
+        var box = el("span");
+        box.appendChild(el("div", "h", (marks[it.url] ? "★ " : "") + (it.headline || it.title)));
+        var basis = it.explain ? ((it.explain.short ? "短い・" : "") + (it.explain.basis === "本文" ? "本文" : it.explain.basis === "抄録" ? "抄録" : "題名のみ")) : (it.kind === "data" ? "データ" : "");
+        box.appendChild(el("div", "s", [it.theme || it.field, it.venue, basis, it.explain && it.explain.preprint ? "未査読" : ""].filter(Boolean).join("｜")));
+        row.appendChild(box);
+        row.addEventListener("click", function () { select(p[0]); state.index = i; render(); window.scrollTo(0, 0); });
+        wrap.appendChild(row);
+      });
+    });
+    stage.appendChild(wrap);
+    updateControls();
+  }
+
+  function updateControls() {
+    var list = items(state.view), card = state.view !== "list" && list.length > 0;
+    document.getElementById("prev").disabled = !card || state.index <= 0;
+    document.getElementById("next").disabled = !card || state.index >= list.length - 1;
+    document.getElementById("speak").disabled = !card || !("speechSynthesis" in window);
+    document.getElementById("auto").disabled = !card || !("speechSynthesis" in window);
+    var m = document.getElementById("mark"), it = card ? current() : null;
+    m.disabled = !card;
+    var on = !!(it && marks[it.url]);
+    m.setAttribute("aria-pressed", String(on)); m.textContent = on ? "★" : "☆";
+  }
+
+  function render() { renderTabs(); if (state.view === "list") renderList(); else renderCard(); save(); }
+
+  function go(delta) {
+    var list = items(state.view);
+    var n = Math.max(0, Math.min(state.index + delta, list.length - 1));
+    if (n !== state.index) { state.index = n; stopSpeech(false); render(); window.scrollTo(0, 0); }
+  }
+
+  // speech
+  var auto = false, wakeLock = null, rate = store.get("pd-rate", 1.1);
+  function jaVoice() {
+    var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    return vs.filter(function (v) { return /^ja/i.test(v.lang); })[0] || null;
+  }
+  function textOf(it) {
+    var out = [it.headline || it.title], ex = it.explain;
+    if (ex) {
+      LABELS.forEach(function (l) { if (ex[l[0]]) out.push(l[1].replace(/^\(\d\)\s*/, "") + "。" + ex[l[0]]); });
+    } else if (it.summary && it.summary.indexOf("概要なし") !== 0) {
+      out.push(it.summary);
+    }
+    if (it.why) out.push("重要な理由。" + it.why);
+    return out.join(" ");
+  }
+  function speak() {
+    if (!("speechSynthesis" in window)) return;
+    var it = current(); if (!it) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(textOf(it));
+    u.lang = "ja-JP"; u.rate = rate; var v = jaVoice(); if (v) u.voice = v;
+    u.onend = function () {
+      if (!auto) return;
+      var list = items(state.view);
+      if (state.index < list.length - 1) { state.index++; render(); window.scrollTo(0, 0); setTimeout(speak, 600); }
+      else { setAuto(false); }
+    };
+    speechSynthesis.speak(u);
+  }
+  function stopSpeech(keepAuto) { if (window.speechSynthesis) speechSynthesis.cancel(); if (!keepAuto && auto) setAuto(false); }
+  function setAuto(on) {
+    auto = on;
+    document.getElementById("auto").setAttribute("aria-pressed", String(on));
+    if (on && navigator.wakeLock) { navigator.wakeLock.request("screen").then(function (l) { wakeLock = l; }).catch(function () {}); }
+    if (!on && wakeLock) { try { wakeLock.release(); } catch (e) {} wakeLock = null; }
+  }
+  document.getElementById("speak").addEventListener("click", function () {
+    if (window.speechSynthesis && speechSynthesis.speaking) { stopSpeech(false); } else { speak(); }
+  });
+  document.getElementById("auto").addEventListener("click", function () {
+    if (auto) { setAuto(false); stopSpeech(true); } else { setAuto(true); speak(); }
+  });
+
+  // marks
+  document.getElementById("mark").addEventListener("click", function () {
+    var it = current(); if (!it) return;
+    if (marks[it.url]) { delete marks[it.url]; }
+    else {
+      marks[it.url] = { headline: it.headline, title: it.title, url: it.url, summary: it.summary, why: it.why, explain: it.explain,
+        theme: it.theme, theme_no: it.theme_no, field: it.field, kind: it.kind, venue: it.venue, sjr: it.sjr, citescore: it.citescore, citescore_year: it.citescore_year, apa: it.apa, authors: it.authors, date: it.date,
+        fromDate: it.fromDate || REPORT.date, markedAt: new Date().toISOString() };
+    }
+    store.set("pd-marks-v1", marks);
+    if (state.view === "marks") render(); else updateControls();
+  });
+
+  // text to send to another person: the interesting point in Japanese, the link, the citation and the CiteScore
+  function shareText(it) {
+    var ex = it.explain || {}, lines = [];
+    if (ex.fun) lines.push("面白いポイント", ex.fun, "");
+    else if (it.summary) lines.push(it.kind === "data" ? "データの説明" : "要約", it.summary, "");
+    lines.push(it.url);
+    lines.push("APA: " + (it.apa || "（取得できていません。上のリンクのDOIから引用情報を取り寄せてください）"));
+    if (it.kind !== "data") {
+      lines.push("Journal CiteScore: " + (it.citescore
+        ? it.citescore + (it.citescore_year ? "（" + it.citescore_year + "）" : "")
+        : (ex.preprint ? "（未査読プレプリント。掲載誌なし）" : "（Scopus収録なし、または未取得）")));
+    }
+    return lines.join("\n");
+  }
+  // phones and tablets have a share menu (AI apps, messengers, mail): there it is offered after the copy
+  var CAN_SHARE = typeof navigator.share === "function" && !!window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  // copies text and says so under the card; when the clipboard is blocked, shows the text to copy by hand
+  function copyText(text, status, ok) {
+    var card = status.parentNode;
+    [].forEach.call(card.querySelectorAll(".copybox, .sharemenu"), function (n) { n.remove(); });
+    var offerShare = function () {
+      if (!CAN_SHARE) return;
+      var b = el("button", "ask sharemenu", "共有メニューで送る"); b.type = "button";
+      b.addEventListener("click", function () { navigator.share({ text: text }).catch(function () {}); });
+      card.insertBefore(b, status.nextSibling);
+    };
+    var byHand = function () {
+      var ta = document.createElement("textarea");
+      ta.className = "copybox"; ta.rows = 8; ta.value = text; ta.readOnly = false;
+      status.textContent = "自動でコピーできませんでした。下の文を選んでコピーしてください。";
+      card.insertBefore(ta, status.nextSibling);
+      offerShare();
+      ta.focus(); ta.select();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { status.textContent = ok; offerShare(); }, byHand);
+    } else { byHand(); }
+  }
+
+  // the requests are pasted into an AI chat (Claude, ChatGPT, Gemini, or a coding agent), on a phone too:
+  // self-contained, with no skills, local files or PC tools; the question follows the owner's paper-review rules
+  var QUESTION = [
+    "次の論文を、私向けにわかりやすく解説してください。",
+    "",
+    "- 論文：{paper}",
+    "- 読者：私（研究者。この論文の分野の専門家とは限らない）",
+    "",
+    "進め方",
+    "- 上のリンクを開いて原文を読む。無料で読めるPDFや別の版（arXiv・著者版など）があれば、それも使う。",
+    "- 本文が読めず、抄録や紹介文しか読めないときは、そのことを最初に書き、読めた範囲だけで解説する。読めていない部分を推測で埋めない。",
+    "",
+    "説明の順序",
+    "(1) 一言で：この論文で何ができるようになったか（題名の言い換えにしない）",
+    "(2) 問い：何が課題で、従来の方法のどこが足りないか",
+    "(3) 手法：入力・出力と、なぜそれで解けるかの直観。核の式は意味を言葉で添え、具体例を一つ通す",
+    "(4) 検証：データ・比較対象・評価指標。何をもって良いとするかを結果より先に示す",
+    "(5) 結果：主要な図表の読み方（軸、どこを見るか、何が言えるか）と数値",
+    "(6) 限界：著者が認める限界と、残る疑問（私の研究への示唆は、聞いたときだけ書く）",
+    "",
+    "書き方",
+    "- 数値・主張には節・図・表・ページを添える（例：「（§4.2、図5）」）。論文の主張、補った背景、あなたの解釈を区別する。",
+    "- 数値を孫引きしない。未査読のプレプリントならその旨を書く。専門用語は初出で短く定義し、英語の原語を添える。比喩で正確さを落とさない。",
+    "- 答える前に、書いた数値・図表番号・主張を原文と照らし合わせる。確かめられなかった箇所は「未確認」と書く。",
+    "- スマホで読むので、表や長い数式は使わず、(1)〜(6)の見出しと短い段落で、日本語のチャットの文章として書く（ファイルは作らない）。",
+    "- 最後に「確認できなかった点」を1〜3行で書く（なければ「なし」）。"
+  ].join("\n");
+  var QUESTION_DATA = [
+    "次のデータセットについて、私向けにわかりやすく解説してください。",
+    "",
+    "- データ：{paper}",
+    "- 読者：私（研究者。このデータの分野の専門家とは限らない）",
+    "",
+    "進め方",
+    "- 上のリンクを開いて説明ページを読む。関連する論文やコードが示されていれば、それも確かめる。",
+    "- 説明ページに書かれていないことは推測で埋めず、「記載なし」と書く。",
+    "",
+    "説明の順序",
+    "(1) 一言で：何のデータで、何に使えるか",
+    "(2) 作り方：誰が、いつ、どうやって集めたか（出典・期間・対象）",
+    "(3) 中身：ファイル、変数、単位、件数、欠損",
+    "(4) 使い方：どんな分析や研究に使えるか。具体例を一つ",
+    "(5) 注意：偏り、利用条件（ライセンス）、関連する論文との関係",
+    "(6) 確認できなかった点：1〜3行（なければ「なし」）",
+    "",
+    "書き方",
+    "- スマホで読むので、表は使わず、(1)〜(6)の見出しと短い段落で、日本語のチャットの文章として書く（ファイルは作らない）。"
+  ].join("\n");
+  var REPRO = [
+    "次の論文の主要な結果を、自分で書いたコードで再現してください。",
+    "",
+    "- 論文：{paper}",
+    "- 目的：中心となる主張を1つ選び、それを示す表か図の数値を再現できるかを確かめる",
+    "- 環境：コードを実行できるなら実行する。実行できないときは、コードと実行手順を示し、結果は「未実行」と書く",
+    "",
+    "進め方",
+    "1. 原文を読む。無料で読めるPDFや別の版（arXiv・著者版など）、公式のコードとデータ（GitHub、補足資料、データのリポジトリ）があるかを最初に確かめ、あれば場所とライセンスを書く。",
+    "2. 再現する対象を決める。中心となる主張と、それを示す表か図を1つ選び、節・表・図の番号と選んだ理由を書く。合成や測定など実験室での作業が中心の論文では、実験の手順は対象にせず、公開データの再解析や論文中の計算・シミュレーションに絞る。計算で再現できるものがなければ、そう書いて終える。",
+    "3. 実装の仕様を一覧にする。入力と出力、データ（入手先・期間・前処理・除外条件）、手法（核の式とアルゴリズム）、設定値（ハイパーパラメータ・乱数の種・反復回数）、評価指標。論文に書かれていない値は「仮定」と明記し、その値にした理由を書く。",
+    "4. 小さく作って確かめる。核の式は、手で計算できる小さな例でテストする。少ないデータと短い計算で最後まで動かしてから、本来の規模に広げる。計算が重すぎるときは縮小版にし、縮小で何が変わりうるかを書く。",
+    "5. 結果を論文と並べる。論文の値、再現した値、差、差の理由の候補を表にする。再現できなかった点も、そのまま書く。",
+    "6. まとめる。再現できた点、できなかった点、論文の記述があいまいで判断した点、使った計算資源と時間、次に確かめることを書く。",
+    "",
+    "守ること",
+    "- 実行していない結果や、論文にない数値を作らない。数値には出典（論文の節・表・図、または実行ログ）を添える。",
+    "- データの利用条件を確かめる。入手できないデータや、条件で使えないデータは、同じ形の合成データで動作だけを確かめ、その旨を書く。",
+    "- 公式のコードを使ったり参考にしたりしたときは、どこをどう使ったかとライセンスを書く。",
+    "- 設定を1か所にまとめ、乱数の種を固定し、必要なライブラリと版を書いて、別の人が同じ手順で動かせるようにする。",
+    "- 報告は日本語で書く。"
+  ].join("\n");
+  var REPRO_DATA = [
+    "次のデータセットを取得して中身を確かめ、記載どおりかを検証するコードを書いてください。",
+    "",
+    "- データ：{paper}",
+    "- 環境：コードを実行できるなら実行する。実行できないときは、コードと実行手順を示し、結果は「未実行」と書く",
+    "",
+    "進め方",
+    "1. 説明ページを読み、ファイルの一覧、形式、サイズ、ライセンス、関連する論文やコードを確かめる。",
+    "2. データを取得して読み込み、記載どおりか（件数・変数・期間・単位）を確かめる。食い違いは表にする。",
+    "3. 変数ごとの基本統計と欠損を集計し、主要な変数の分布を図にする。",
+    "4. 関連する論文や再現用のコードがあれば、主要な表か図を1つ選んで再現し、元の値と並べる。",
+    "5. まとめる。確かめられた点、食い違い、使うときの注意（利用条件・偏り・欠損）を書く。",
+    "",
+    "守ること",
+    "- 実行していない結果や、データにない数値を作らない。",
+    "- ライセンスと利用条件に従う。個人を特定できる情報が含まれていたら、それ以上扱わずに報告する。",
+    "- 設定を1か所にまとめ、必要なライブラリと版を書いて、別の人が同じ手順で動かせるようにする。",
+    "- 報告は日本語で書く。"
+  ].join("\n");
+  function fill(template, it) { return template.replace("{paper}", it.title + "（" + it.url + "）"); }
+  function questionText(it) { return fill(it.kind === "data" ? QUESTION_DATA : QUESTION, it); }
+  function reproText(it) { return fill(it.kind === "data" ? REPRO_DATA : REPRO, it); }
+  var HANDOFFS = [
+    { label: ["AIへの", "質問文"], make: questionText, done: "AIへの質問文をコピーしました。AIのチャットに貼り付けてください。" },
+    { label: ["他人への", "共有文"], make: shareText, done: "他人への共有文をコピーしました。メッセージに貼り付けてください。" },
+    { label: ["AIへの", "再現実装", "依頼文"], make: reproText, done: "再現実装の依頼文をコピーしました。コードを実行できるAI（Claude Code など）に貼り付けてください。" }
+  ];
+
+  document.getElementById("prev").addEventListener("click", function () { go(-1); });
+  document.getElementById("next").addEventListener("click", function () { go(1); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1);
+  });
+  var sx = null, sy = null;
+  stage.addEventListener("touchstart", function (e) { var t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+  stage.addEventListener("touchend", function (e) {
+    if (sx === null || state.view === "list") return;
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+    sx = sy = null;
+  }, { passive: true });
+  if (window.speechSynthesis && speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = function () {};
+
+  render();
+})();
+</script>
+</body>
+</html>
